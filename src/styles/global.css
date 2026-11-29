@@ -64,6 +64,72 @@
   overflow: hidden;
 }
 
+.aurora-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    280px circle at var(--bg-mouse-x, -999px) var(--bg-mouse-y, -999px),
+    rgba(59, 130, 246, 0.045),
+    transparent 75%
+  );
+  opacity: var(--bg-dots-opacity, 0);
+  transition: opacity 300ms ease-out;
+  pointer-events: none;
+}
+
+.dark .aurora-container::after {
+  background: radial-gradient(
+    280px circle at var(--bg-mouse-x, -999px) var(--bg-mouse-y, -999px),
+    rgba(56, 189, 248, 0.065),
+    transparent 75%
+  );
+}
+
+.bg-dots-base,
+.bg-dots-interactive {
+  position: absolute;
+  inset: 0;
+  background-size: 24px 24px;
+}
+
+.bg-dots-base {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+}
+
+.dark .bg-dots-base {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+.bg-dots-interactive {
+  background-image: radial-gradient(rgba(59, 130, 246, 0.5) 1.4px, transparent 1.4px);
+  -webkit-mask-image: radial-gradient(
+    280px circle at var(--bg-mouse-x, -999px) var(--bg-mouse-y, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.7) 35%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    280px circle at var(--bg-mouse-x, -999px) var(--bg-mouse-y, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.7) 35%,
+    transparent 100%
+  );
+  opacity: var(--bg-dots-opacity, 0);
+  transition: opacity 300ms ease-out;
+}
+
+.dark .bg-dots-interactive {
+  background-image: radial-gradient(rgba(56, 189, 248, 0.55) 1.4px, transparent 1.4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-container::after,
+  .bg-dots-interactive {
+    display: none;
+  }
+}
+
 /* Top-Left: Sky Cyan & Indigo glow behind name and hero heading */
 .aurora-glow-1 {
   position: absolute;

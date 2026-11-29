@@ -110,8 +110,10 @@ const mergedKeywords = Array.from(new Set([
     <script is:inline type="application/ld+json" set:html={JSON.stringify(graphSchema)} />
   </head>
   <body class="w-full min-h-screen flex flex-col bg-surface-light text-surface-elevated dark:bg-surface-base dark:text-surface-light font-display relative selection:bg-brand-primary/20 selection:text-brand-primary transition-colors duration-300 ease-out">
-    <!-- Ambient Aurora Glow -->
-    <div class="aurora-container" aria-hidden="true">
+    <!-- Ambient Aurora Glow & Interactive Dot Grid -->
+    <div class="aurora-container" aria-hidden="true" transition:persist>
+      <div class="bg-dots-base"></div>
+      <div class="bg-dots-interactive"></div>
       <div class="aurora-glow-1"></div>
       <div class="aurora-glow-2"></div>
     </div>
@@ -128,8 +130,30 @@ const mergedKeywords = Array.from(new Set([
   </body>
 </html>
 <script>
-  // Dynamic spotlight card cursor tracking with Astro ClientRouter support
-  const handlePointerMove = (e: MouseEvent) => {
+  // Dynamic spotlight card & background dot cursor tracking with Astro ClientRouter support
+  let auroraEl: HTMLElement | null = null;
+  let rafId = 0;
+  let lastPointerEvent: PointerEvent | null = null;
+
+  const getAurora = () => {
+    if (!auroraEl || !auroraEl.isConnected) {
+      auroraEl = document.querySelector(".aurora-container") as HTMLElement | null;
+    }
+    return auroraEl;
+  };
+
+  const applyPointerGlow = () => {
+    rafId = 0;
+    const e = lastPointerEvent;
+    if (!e) return;
+
+    const aurora = getAurora();
+    if (aurora) {
+      aurora.style.setProperty("--bg-mouse-x", `${e.clientX}px`);
+      aurora.style.setProperty("--bg-mouse-y", `${e.clientY}px`);
+      aurora.style.setProperty("--bg-dots-opacity", "1");
+    }
+
     const card = (e.target as HTMLElement | null)?.closest?.(".spotlight-card") as HTMLElement | null;
     if (card) {
       const rect = card.getBoundingClientRect();
@@ -138,7 +162,22 @@ const mergedKeywords = Array.from(new Set([
     }
   };
 
+  const handlePointerMove = (e: PointerEvent) => {
+    if (e.pointerType === "touch") return;
+    lastPointerEvent = e;
+    if (!rafId) {
+      rafId = requestAnimationFrame(applyPointerGlow);
+    }
+  };
+
   window.addEventListener("pointermove", handlePointerMove, { passive: true });
+  document.addEventListener("pointerleave", () => {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    getAurora()?.style.setProperty("--bg-dots-opacity", "0");
+  });
 
   document.addEventListener("visibilitychange", () => {
     const favicon = document.querySelector('link[rel="icon"]');
