@@ -4,27 +4,27 @@ import SearchIcon from "../assets/icons/SearchIcon.astro";
 ---
 
 <div id="searchPaletteBackdrop" class="fixed inset-0 z-50 hidden items-start justify-center pt-16 sm:pt-24 px-4 bg-black/60 backdrop-blur-md transition-opacity duration-200" aria-modal="true" role="dialog">
-  <div id="searchPaletteCard" class="relative w-full max-w-xl rounded-2xl bg-white/90 dark:bg-surface-card/95 border border-black/10 dark:border-white/10 shadow-2xl backdrop-blur-2xl overflow-hidden flex flex-col max-h-[75vh] animate-in fade-in zoom-in-95 duration-150">
+  <div id="searchPaletteCard" class="relative w-full max-w-xl rounded-2xl bg-white/90 dark:bg-surface-card/95 border border-black/10 dark:border-white/10 shadow-2xl backdrop-blur-2xl overflow-hidden flex flex-col max-h-[75vh] transition-all duration-300 ease-out animate-in fade-in zoom-in-95 duration-150">
     <!-- Header with search input -->
-    <div class="flex items-center gap-3 px-4 py-3.5 border-b border-black/10 dark:border-white/10">
+    <div class="flex items-center gap-3 px-4 py-3.5 border-b border-black/10 dark:border-white/10 transition-colors duration-300 ease-out">
       <SearchIcon class="w-5 h-5 text-gray-500 shrink-0" />
       <input 
         id="searchInput" 
         type="text" 
         placeholder="Type to search (projects, pages, actions)..." 
-        class="w-full bg-transparent text-sm sm:text-base outline-none text-gray-900 dark:text-gray-100 placeholder:text-gray-400"
+        class="w-full bg-transparent text-sm sm:text-base outline-none text-gray-900 dark:text-gray-100 placeholder:text-gray-400 transition-colors duration-300 ease-out"
         autocomplete="off"
         spellcheck="false"
       />
-      <kbd class="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 text-[11px] font-mono font-semibold rounded bg-black/5 dark:bg-white/10 text-gray-500 dark:text-gray-400 border border-black/10 dark:border-white/10">ESC</kbd>
+      <kbd class="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 text-[11px] font-mono font-semibold rounded bg-black/5 dark:bg-white/10 text-gray-500 dark:text-gray-400 border border-black/10 dark:border-white/10 transition-colors duration-300 ease-out">ESC</kbd>
     </div>
 
     <!-- Commands & Search Results List -->
     <div id="searchList" class="flex flex-col overflow-y-auto scrollbar-none p-2 gap-y-1 text-sm">
       <!-- Section: Navigation -->
-      <div class="search-group-label px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Pages</div>
+      <div class="search-group-label px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 transition-colors duration-300 ease-out">Pages</div>
       
-      <a href="/" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-pointer" data-keywords="home welcome intro">
+      <a href="/" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors duration-300 ease-out cursor-pointer" data-keywords="home welcome intro">
         <div class="flex items-center gap-3">
           <span class="text-base">🏠</span>
           <span class="font-medium">Home</span>
@@ -32,7 +32,7 @@ import SearchIcon from "../assets/icons/SearchIcon.astro";
         <span class="text-xs text-gray-400">Navigation</span>
       </a>
 
-      <a href="/about" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-pointer" data-keywords="about me experience skills education bio">
+      <a href="/about" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors duration-300 ease-out cursor-pointer" data-keywords="about me experience skills education bio">
         <div class="flex items-center gap-3">
           <span class="text-base">👤</span>
           <span class="font-medium">About Me & Experience</span>
@@ -40,7 +40,7 @@ import SearchIcon from "../assets/icons/SearchIcon.astro";
         <span class="text-xs text-gray-400">Navigation</span>
       </a>
 
-      <a href="/projects" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-pointer" data-keywords="projects showcase work apps code">
+      <a href="/projects" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors duration-300 ease-out cursor-pointer" data-keywords="projects showcase work apps code">
         <div class="flex items-center gap-3">
           <span class="text-base">💼</span>
           <span class="font-medium">Projects Showcase</span>
@@ -49,9 +49,9 @@ import SearchIcon from "../assets/icons/SearchIcon.astro";
       </a>
 
       <!-- Section: Quick Actions -->
-      <div class="search-group-label px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Quick Actions</div>
+      <div class="search-group-label px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 transition-colors duration-300 ease-out">Quick Actions</div>
 
-      <button id="searchCopyEmail" class="search-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-pointer text-left" data-keywords="copy email contact ck@chhatreshkhatri.com mail">
+      <button id="searchCopyEmail" class="search-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors duration-300 ease-out cursor-pointer text-left" data-keywords="copy email contact ck@chhatreshkhatri.com mail">
         <div class="flex items-center gap-3">
           <span class="text-base">📋</span>
           <span class="font-medium">Copy Email (ck@chhatreshkhatri.com)</span>
@@ -59,7 +59,7 @@ import SearchIcon from "../assets/icons/SearchIcon.astro";
         <span id="searchCopyEmailStatus" class="text-xs text-emerald-500 font-semibold hidden">Copied!</span>
       </button>
 
-      <a href="https://drive.google.com/file/d/1i_gAK3PxDoMok4g5XEh0KTaD7Dm-JRR_/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-pointer" data-keywords="resume cv download pdf hire">
+      <a href="https://drive.google.com/file/d/1i_gAK3PxDoMok4g5XEh0KTaD7Dm-JRR_/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors duration-300 ease-out cursor-pointer" data-keywords="resume cv download pdf hire">
         <div class="flex items-center gap-3">
           <span class="text-base">📄</span>
           <span class="font-medium">View / Download Resume</span>
@@ -67,7 +67,7 @@ import SearchIcon from "../assets/icons/SearchIcon.astro";
         <span class="text-xs text-gray-400">External</span>
       </a>
 
-      <button id="searchToggleTheme" class="search-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-pointer text-left" data-keywords="theme mode dark light toggle switch">
+      <button id="searchToggleTheme" class="search-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors duration-300 ease-out cursor-pointer text-left" data-keywords="theme mode dark light toggle switch">
         <div class="flex items-center gap-3">
           <span class="text-base">🌓</span>
           <span class="font-medium">Toggle Dark / Light Mode</span>
@@ -76,9 +76,9 @@ import SearchIcon from "../assets/icons/SearchIcon.astro";
       </button>
 
       <!-- Section: Featured Projects -->
-      <div class="search-group-label px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Featured Projects</div>
+      <div class="search-group-label px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 transition-colors duration-300 ease-out">Featured Projects</div>
 
-      <a href="/projects#farmconnect" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-pointer" data-keywords="farmconnect livestock .net nextjs agricultural">
+      <a href="/projects#farmconnect" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors duration-300 ease-out cursor-pointer" data-keywords="farmconnect livestock .net nextjs agricultural">
         <div class="flex items-center gap-3">
           <span class="text-base">🌾</span>
           <div>
@@ -89,7 +89,7 @@ import SearchIcon from "../assets/icons/SearchIcon.astro";
         <span class="text-xs text-brand-secondary font-semibold text-right shrink-0 whitespace-nowrap ml-auto">Project</span>
       </a>
 
-      <a href="/projects#dlouck" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-pointer" data-keywords="dlouck cloudflare r2 storage asset management">
+      <a href="/projects#dlouck" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors duration-300 ease-out cursor-pointer" data-keywords="dlouck cloudflare r2 storage asset management">
         <div class="flex items-center gap-3">
           <span class="text-base">☁️</span>
           <div>
@@ -100,7 +100,7 @@ import SearchIcon from "../assets/icons/SearchIcon.astro";
         <span class="text-xs text-brand-secondary font-semibold text-right shrink-0 whitespace-nowrap ml-auto">Project</span>
       </a>
 
-      <a href="/projects#visits-counter" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-pointer" data-keywords="visits counter real-time svg badge">
+      <a href="/projects#visits-counter" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors duration-300 ease-out cursor-pointer" data-keywords="visits counter real-time svg badge">
         <div class="flex items-center gap-3">
           <span class="text-base">📊</span>
           <div>
@@ -111,7 +111,7 @@ import SearchIcon from "../assets/icons/SearchIcon.astro";
         <span class="text-xs text-brand-secondary font-semibold text-right shrink-0 whitespace-nowrap ml-auto">Tool</span>
       </a>
 
-      <a href="/projects#ramaa-creations" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors cursor-pointer gap-2" data-keywords="ramaa creations alibaba cloud award jewellery">
+      <a href="/projects#ramaa-creations" class="search-item flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-primary/10 dark:hover:bg-brand-primary/20 hover:text-brand-primary transition-colors duration-300 ease-out cursor-pointer gap-2" data-keywords="ramaa creations alibaba cloud award jewellery">
         <div class="flex items-center gap-3 min-w-0">
           <span class="text-base shrink-0">🏆</span>
           <div class="min-w-0">
@@ -129,7 +129,7 @@ import SearchIcon from "../assets/icons/SearchIcon.astro";
     </div>
 
     <!-- Footer info -->
-    <div class="px-4 py-2 bg-black/5 dark:bg-white/5 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[11px] text-gray-400">
+    <div class="px-4 py-2 bg-black/5 dark:bg-white/5 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[11px] text-gray-400 transition-colors duration-300 ease-out">
       <span>Navigate with <kbd class="font-mono">↑</kbd> <kbd class="font-mono">↓</kbd></span>
       <span>Press <kbd class="font-mono">ESC</kbd> to exit</span>
     </div>

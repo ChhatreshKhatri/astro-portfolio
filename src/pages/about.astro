@@ -42,7 +42,7 @@ const data = await getAboutData();
                   <div class="absolute inset-0 rounded-2xl bg-linear-to-r from-brand-primary/10 via-purple-500/5 to-brand-secondary/10 opacity-60 transition-opacity duration-300 group-hover:opacity-100 -z-10" aria-hidden="true" />
                   
                   <div class="relative z-10">
-                    <header class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-black/10 dark:border-white/10 pb-4 mb-6 gap-3">
+                    <header class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-black/10 dark:border-white/10 pb-4 mb-6 gap-3 transition-colors duration-300 ease-out">
                       <div>
                         <h3 class="text-xl md:text-2xl font-bold mt-1 w-fit" style={exp.color ? `color: ${exp.color};` : undefined}>
                           {exp.company}
@@ -52,17 +52,17 @@ const data = await getAboutData();
                             {exp.role}
                           </h4>
                           {exp.badge && (
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-linear-to-r from-brand-primary/15 to-brand-secondary/15 text-brand-primary dark:text-brand-secondary border border-brand-primary/25 dark:border-brand-primary/35 shadow-xs">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-linear-to-r from-brand-primary/15 to-brand-secondary/15 text-brand-primary dark:text-brand-secondary border border-brand-primary/25 dark:border-brand-primary/35 shadow-xs transition-colors duration-300 ease-out">
                               {exp.badge}
                             </span>
                           )}
                         </div>
                       </div>
                       <div class="flex flex-col sm:items-end gap-1.5 text-sm md:text-base font-medium">
-                        <span class="flex w-fit items-center px-3.5 py-1 rounded-full bg-linear-to-r from-brand-primary/10 to-brand-secondary/10 border border-brand-primary/20 dark:border-brand-primary/30 font-semibold text-brand-primary dark:text-brand-secondary shadow-xs">
+                        <span class="flex w-fit items-center px-3.5 py-1 rounded-full bg-linear-to-r from-brand-primary/10 to-brand-secondary/10 border border-brand-primary/20 dark:border-brand-primary/30 font-semibold text-brand-primary dark:text-brand-secondary shadow-xs transition-colors duration-300 ease-out">
                           {exp.period}
                         </span>
-                        {exp.location && <span class="text-xs md:text-sm text-gray-500 dark:text-gray-400">📍 {exp.location}</span>}
+                        {exp.location && <span class="text-xs md:text-sm text-gray-500 dark:text-gray-400 transition-colors duration-300 ease-out">📍 {exp.location}</span>}
                       </div>
                     </header>
 
@@ -77,7 +77,7 @@ const data = await getAboutData();
                                 <h5 class="flex w-fit text-base md:text-lg font-bold bg-linear-to-r from-subheading-start to-subheading-end bg-clip-text text-transparent">
                                   {proj.name}
                                 </h5>
-                                <ul class="space-y-2.5 text-sm md:text-base leading-relaxed list-disc list-inside marker:text-brand-secondary text-gray-700 dark:text-gray-300">
+                                <ul class="space-y-2.5 text-sm md:text-base leading-relaxed list-disc list-inside marker:text-brand-secondary text-gray-700 dark:text-gray-300 transition-colors duration-300 ease-out">
                                   {proj.details.map((detail) => (
                                     <li class="pl-1">
                                       <span class="text-gray-700 dark:text-gray-300 transition-colors duration-300 ease-out">{detail}</span>
@@ -92,13 +92,13 @@ const data = await getAboutData();
                     )}
 
                     {exp.awards && exp.awards.items && exp.awards.items.length > 0 && (
-                      <div class="mt-4 rounded-2xl border p-4 md:p-5 bg-white/70 dark:bg-surface-card/40 border-black/5 dark:border-white/10 hover:border-black/15 dark:hover:border-white/20 transition-all duration-300 flex flex-col gap-3">
+                      <div class="mt-4 rounded-2xl border p-4 md:p-5 bg-white/70 dark:bg-surface-card/40 border-black/5 dark:border-white/10 hover:border-black/15 dark:hover:border-white/20 transition-all duration-300 ease-out flex flex-col gap-3">
                         <h5 class="flex w-fit text-base md:text-lg font-bold bg-linear-to-r from-subheading-start to-subheading-end bg-clip-text text-transparent">
                           {exp.awards.title}
                         </h5>
                         <ul class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                           {exp.awards.items.map((award) => (
-                            <li class="flex items-center justify-center p-2.5 px-3 rounded-lg bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-2xs hover:border-brand-primary/30 dark:hover:border-brand-primary/30 hover:bg-black/8 dark:hover:bg-white/8 transition-all duration-300 text-center cursor-default">
+                            <li class="flex items-center justify-center p-2.5 px-3 rounded-lg bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-2xs hover:border-brand-primary/30 dark:hover:border-brand-primary/30 hover:bg-black/8 dark:hover:bg-white/8 transition-all duration-300 ease-out text-center cursor-default">
                               <span class="text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 text-center leading-snug transition-colors duration-300 ease-out">{award}</span>
                             </li>
                           ))}
@@ -108,9 +108,9 @@ const data = await getAboutData();
 
                     {exp.skills && (
                       <div class="mt-6 flex flex-wrap gap-2 items-center">
-                        <span class="text-sm font-bold text-gray-600 dark:text-gray-400 mr-2">Skills Used:</span>
+                        <span class="text-sm font-bold text-gray-600 dark:text-gray-400 mr-2 transition-colors duration-300 ease-out">Skills Used:</span>
                         {exp.skills.map((skill) => (
-                          <span class="px-3 py-1 text-xs md:text-sm font-semibold rounded-lg bg-linear-to-r from-brand-primary/15 to-brand-secondary/15 text-brand-primary dark:text-brand-secondary border border-brand-primary/20 dark:border-brand-primary/30 hover:border-brand-primary/40 dark:hover:border-brand-primary/50 hover:scale-105 transition-all duration-300 select-none cursor-default">
+                          <span class="px-3 py-1 text-xs md:text-sm font-semibold rounded-lg bg-linear-to-r from-brand-primary/15 to-brand-secondary/15 text-brand-primary dark:text-brand-secondary border border-brand-primary/20 dark:border-brand-primary/30 hover:border-brand-primary/40 dark:hover:border-brand-primary/50 hover:scale-105 transition-all duration-300 ease-out select-none cursor-default">
                             {skill}
                           </span>
                         ))}
@@ -137,7 +137,7 @@ const data = await getAboutData();
                     
                     <div class="flex items-start gap-4">
                       {ach.icon && (
-                        <div class="shrink-0 w-12 h-12 rounded-xl bg-linear-to-tr from-brand-primary/15 via-purple-500/15 to-brand-secondary/15 border border-brand-primary/20 dark:border-brand-primary/30 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform duration-300">
+                        <div class="shrink-0 w-12 h-12 rounded-xl bg-linear-to-tr from-brand-primary/15 via-purple-500/15 to-brand-secondary/15 border border-brand-primary/20 dark:border-brand-primary/30 flex items-center justify-center shadow-xs group-hover:scale-105 transition-all duration-300 ease-out">
                           <img 
                             src={ach.icon} 
                             alt="" aria-hidden="true" 
@@ -150,7 +150,7 @@ const data = await getAboutData();
                       )}
                       <div class="flex flex-col gap-1 flex-1 min-w-0">
                         <div class="flex items-center justify-between gap-2">
-                          <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-secondary">
+                          <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-secondary transition-colors duration-300 ease-out">
                             {ach.award || "Honor"}
                           </span>
                           {ach.url && (
@@ -158,7 +158,7 @@ const data = await getAboutData();
                               href={ach.url} 
                               target="_blank" 
                               rel="noopener noreferrer" 
-                              class="text-xs font-semibold text-gray-500 hover:text-brand-primary dark:hover:text-brand-secondary transition-colors flex items-center gap-0.5 group/link"
+                              class="text-xs font-semibold text-gray-500 hover:text-brand-primary dark:hover:text-brand-secondary transition-colors duration-300 ease-out flex items-center gap-0.5 group/link"
                             >
                               <span>{ach.linkText || "Verify"}</span>
                               <ExternalLinkIcon direction="up-right" />
@@ -169,7 +169,7 @@ const data = await getAboutData();
                           {ach.title}
                         </h3>
                         {ach.description && (
-                          <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-0.5">
+                          <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-0.5 transition-colors duration-300 ease-out">
                             {ach.description}
                           </p>
                         )}
@@ -200,9 +200,9 @@ const data = await getAboutData();
                       {edu.institution}
                     </h4>
 
-                    <div class="mt-auto pt-6 flex items-center justify-between gap-4 text-xs md:text-sm text-gray-700 dark:text-gray-300 font-medium">
+                    <div class="mt-auto pt-6 flex items-center justify-between gap-4 text-xs md:text-sm text-gray-700 dark:text-gray-300 font-medium transition-colors duration-300 ease-out">
                       <div class="flex items-center gap-1.5 min-w-0">
-                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-linear-to-r from-brand-primary/10 to-brand-secondary/10 border border-brand-primary/20 dark:border-brand-primary/30 font-semibold text-brand-primary dark:text-brand-secondary hover:border-brand-primary/40 hover:scale-105 transition-all duration-300 cursor-default">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-linear-to-r from-brand-primary/10 to-brand-secondary/10 border border-brand-primary/20 dark:border-brand-primary/30 font-semibold text-brand-primary dark:text-brand-secondary hover:border-brand-primary/40 hover:scale-105 transition-all duration-300 ease-out cursor-default">
                           🗓️ {edu.period}
                         </span>
                       </div>
@@ -233,10 +233,10 @@ const data = await getAboutData();
                     </h3>
                     <div class="flex flex-wrap items-center justify-center gap-3 md:gap-4 skill-container" role="list" aria-label={`${section.title} skills`}>
                       {section.skills.map((skill, skillIndex) => (
-                        <div title={skill.name} class="items-center justify-center p-px rounded-xl bg-linear-to-r from-heading-start/40 to-heading-end/40 hover:from-heading-start hover:to-heading-end skill-item transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 shadow-xs cursor-pointer group/skill" role="listitem" data-index={skillIndex}>
-                          <div class="flex justify-center items-center py-2 px-3.5 gap-x-2.5 rounded-xl whitespace-nowrap bg-white dark:bg-surface-card hover:bg-opacity-95 transition-all duration-300">
+                        <div title={skill.name} class="items-center justify-center p-px rounded-xl bg-linear-to-r from-heading-start/40 to-heading-end/40 hover:from-heading-start hover:to-heading-end skill-item transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-0.5 shadow-xs cursor-pointer group/skill" role="listitem" data-index={skillIndex}>
+                          <div class="flex justify-center items-center py-2 px-3.5 gap-x-2.5 rounded-xl whitespace-nowrap bg-white dark:bg-surface-card hover:bg-opacity-95 transition-all duration-300 ease-out">
                             <img src={skill.icon} alt="" aria-hidden="true" class="w-6 h-6 xs:w-7 xs:h-7 transition-transform duration-300 group-hover/skill:scale-110" loading="lazy" decoding="async" width="28" height="28" />
-                            <p class="relative text-base xs:text-lg font-semibold whitespace-nowrap text-gray-800 dark:text-gray-100">{skill.name}</p>
+                            <p class="relative text-base xs:text-lg font-semibold whitespace-nowrap text-gray-800 dark:text-gray-100 transition-colors duration-300 ease-out">{skill.name}</p>
                           </div>
                         </div>
                       ))}
