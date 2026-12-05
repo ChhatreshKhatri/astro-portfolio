@@ -1,5 +1,6 @@
 ---
 import type { ProjectItem } from "../types";
+import ExternalLinkIcon from "../assets/icons/ExternalLinkIcon.astro";
 
 interface Props {
   project: ProjectItem;
@@ -87,19 +88,19 @@ const displayDomain = liveLink ? liveLink.url.replace(/^https?:\/\//, "").replac
         {liveLink && (
           <a href={liveLink.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-brand-primary dark:text-brand-secondary hover:underline group/live">
             <span>Live App</span>
-            <span aria-hidden="true" class="transition-transform duration-200 group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5">↗</span>
+            <ExternalLinkIcon direction="up-right" />
           </a>
         )}
         {githubLink && (
           <a href={githubLink.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors group/code">
             <span>Code</span>
-            <span aria-hidden="true" class="transition-transform duration-200 group-hover/code:translate-x-0.5 group-hover/code:-translate-y-0.5">↗</span>
+            <ExternalLinkIcon direction="up-right" />
           </a>
         )}
       </div>
       <a href={`/projects#${projectSlug}`} class="inline-flex items-center gap-1 text-brand-primary dark:text-brand-secondary hover:underline group/case">
         <span>Case Study</span>
-        <span aria-hidden="true" class="transition-transform duration-200 group-hover/case:translate-x-1">→</span>
+        <ExternalLinkIcon />
       </a>
     </div>
   </div>

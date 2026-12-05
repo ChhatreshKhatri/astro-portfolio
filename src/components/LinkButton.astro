@@ -1,7 +1,9 @@
 ---
 import type { LinkButtonProps as Props } from "../types";
+import ExternalLinkIcon from "../assets/icons/ExternalLinkIcon.astro";
 
 const { name, link, imageUrl, loading = "eager" } = Astro.props;
+const iconFilename = imageUrl?.split(/[?#]/, 1)[0].split("/").pop()?.toLowerCase();
 ---
 
 <div class="items-center justify-center p-px rounded-xl bg-linear-to-r from-brand-primary/40 to-brand-secondary/40 hover:from-brand-primary hover:to-brand-secondary transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 shadow-xs cursor-pointer group">
@@ -15,7 +17,11 @@ const { name, link, imageUrl, loading = "eager" } = Astro.props;
   >
     <span class="text-xs md:text-sm font-semibold text-gray-800 dark:text-gray-100">{name}</span>
     {imageUrl && (
-      <img src={imageUrl} alt="" class="w-3.5 h-3.5 md:w-4 md:h-4 object-contain transition-transform duration-300 group-hover:scale-110" loading={loading} width="16" height="16" aria-hidden="true" />
+      iconFilename === "link.svg" ? (
+        <ExternalLinkIcon direction="up-right" class="text-xs md:text-sm" />
+      ) : (
+        <img src={imageUrl} alt="" class="w-3.5 h-3.5 md:w-4 md:h-4 object-contain transition-transform duration-300 group-hover:scale-110" loading={loading} width="16" height="16" aria-hidden="true" />
+      )
     )}
   </a>
 </div>

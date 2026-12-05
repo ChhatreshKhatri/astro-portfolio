@@ -1,0 +1,12 @@
+---
+const { class: className, direction = "right", ...rest } = Astro.props;
+---
+<span
+  aria-hidden="true"
+  class:list={[
+    "external-link-icon",
+    direction === "right" && "external-link-icon--right",
+    className,
+  ]}
+  {...rest}
+/>
