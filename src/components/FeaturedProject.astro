@@ -11,7 +11,7 @@ const { project } = Astro.props;
 const projectSlug = project.heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const liveLink = project.links?.find((l) => l.type.toLowerCase().includes("live") || l.type.toLowerCase().includes("blog"));
 const githubLink = project.links?.find((l) => l.type.toLowerCase().includes("github"));
-const displayDomain = liveLink ? liveLink.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : `${project.heading.toLowerCase().replace(/\s+/g, "")}.chhatreshkhatri.com`;
+const displayDomain = liveLink ? liveLink.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : null;
 ---
 
 <article class="spotlight-card relative group rounded-2xl overflow-hidden bg-white/40 dark:bg-surface-card/60 backdrop-blur-md border border-black/5 dark:border-white/10 shadow-xl hover:shadow-2xl hover:-translate-y-1 hover:border-brand-primary/40 transition-all duration-300 ease-out flex flex-col h-full">
@@ -25,15 +25,21 @@ const displayDomain = liveLink ? liveLink.url.replace(/^https?:\/\//, "").replac
         <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
       </div>
-      <a 
-        href={liveLink?.url || `/projects#${projectSlug}`}
-        target={liveLink ? "_blank" : undefined}
-        rel={liveLink ? "noopener noreferrer" : undefined}
-        title={`Visit ${project.heading}`}
-        class="flex items-center text-[10px] font-mono text-gray-500 dark:text-gray-400 hover:text-brand-primary dark:hover:text-brand-secondary hover:border-brand-primary/30 dark:hover:border-brand-primary/30 hover:scale-105 transition-all duration-300 ease-out truncate min-w-0 px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 cursor-pointer"
-      >
-        {displayDomain}
-      </a>
+      {liveLink ? (
+        <a
+          href={liveLink.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`Visit ${project.heading}`}
+          class="flex items-center text-[10px] font-mono text-gray-500 dark:text-gray-400 hover:text-brand-primary dark:hover:text-brand-secondary hover:border-brand-primary/30 dark:hover:border-brand-primary/30 hover:scale-105 transition-all duration-300 ease-out truncate min-w-0 px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 cursor-pointer"
+        >
+          {displayDomain}
+        </a>
+      ) : (
+        <span class="text-[10px] font-mono text-gray-500 dark:text-gray-400 px-2 py-0.5">
+          Project details
+        </span>
+      )}
       <div class="w-5 shrink-0"></div>
     </div>
 
@@ -62,9 +68,9 @@ const displayDomain = liveLink ? liveLink.url.replace(/^https?:\/\//, "").replac
       <h3 class="text-lg sm:text-xl font-bold bg-linear-to-r from-heading-start to-heading-end bg-clip-text text-transparent group-hover:brightness-110 transition-all duration-300 ease-out">
         {project.heading}
       </h3>
-      <h4 class="text-xs font-semibold text-gray-500 dark:text-gray-400 line-clamp-1 transition-colors duration-300 ease-out">
+      <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 line-clamp-1 transition-colors duration-300 ease-out">
         {project.subHeading}
-      </h4>
+      </p>
       <p class="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed line-clamp-2 mt-0.5 transition-colors duration-300 ease-out">
         {project.description}
       </p>

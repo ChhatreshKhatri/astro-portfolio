@@ -87,6 +87,10 @@ import SearchIcon from "../assets/icons/SearchIcon.astro";
 
 <script>
   document.addEventListener("astro:page-load", () => {
+    const navBar = document.getElementById("navBar");
+    if (!navBar || navBar.dataset.initialized === "true") return;
+    navBar.dataset.initialized = "true";
+
     let navOpen = false;
 
     const topBar = document.getElementById("topBar");
@@ -133,8 +137,7 @@ import SearchIcon from "../assets/icons/SearchIcon.astro";
 
     // Close when clicking outside of navBar
     document.addEventListener("click", (e: MouseEvent) => {
-      const navBar = document.getElementById("navBar");
-      if (navOpen && navBar && !navBar.contains(e.target as Node)) {
+      if (navOpen && !navBar.contains(e.target as Node)) {
         closeNav();
       }
     });

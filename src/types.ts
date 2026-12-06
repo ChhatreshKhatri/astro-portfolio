@@ -176,10 +176,6 @@ export interface LinkButtonProps {
   loading?: "eager" | "lazy";
 }
 
-export interface LoadingProps {
-  label?: string;
-}
-
 export interface NavLinksProps {
   page: string;
   link: string;
@@ -199,7 +195,7 @@ export interface RootLayoutProps {
   ogImage?: string;
   schemaType?: string;
   noindex?: boolean;
-  page?: string;
+  projects?: ProjectItem[];
 }
 
 // Schema Types
@@ -209,4 +205,5 @@ export interface GraphSchemaOptions {
   schemaType?: string;
   title?: string;
   description?: string;
+  projects?: ProjectItem[];
 }

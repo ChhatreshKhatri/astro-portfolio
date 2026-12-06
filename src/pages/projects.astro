@@ -1,6 +1,6 @@
 ---
 import RootLayout from "../layouts/RootLayout.astro";
-import Loading from "../components/Loading.astro";
+import ApiError from "../components/ApiError.astro";
 import { getProjectsData } from "../services/api";
 import SectionHeading from "../components/Heading.astro";
 import ProjectCard from "../components/ProjectCard.astro";
@@ -10,9 +10,10 @@ const projects = data?.projects || [];
 ---
 
 <RootLayout 
-  title="Projects Showcase | Chhatresh Khatri — Full-Stack & AI Apps" 
-  description="Explore full-stack web applications, cloud platforms, and global award-winning projects crafted by Chhatresh Khatri using Next.js, .NET Core, React, TypeScript, and Node.js." 
-  keywords="Chhatresh Khatri Projects, Web Applications, Award Winning Projects, Next.js Showcase, React Apps, Full Stack Projects, Open Source Tools, .NET Core"
+  title="Projects by Chhatresh Khatri | Full-Stack & AI"
+  description="Explore full-stack and cloud projects built with Next.js, React, Java, Node.js, TypeScript, and Cloudflare."
+  keywords="Chhatresh Khatri Projects, Web Applications, Award Winning Projects, Next.js Showcase, React Apps, Full Stack Projects, Open Source Tools, Java"
+  projects={projects}
 >
   <SectionHeading>My Projects</SectionHeading>
   {
@@ -27,7 +28,7 @@ const projects = data?.projects || [];
         )}
       </div>
     ) : (
-      <Loading label="Loading projects" />
+      <ApiError title="Unable to Load Projects" message="Could not load the projects showcase right now. Please try again." />
     )
   }
 </RootLayout>

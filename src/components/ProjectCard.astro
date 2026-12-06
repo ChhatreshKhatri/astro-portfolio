@@ -7,7 +7,7 @@ const { project, index } = Astro.props;
 
 const liveUrl = project.links?.find((l) => l.type.toLowerCase().includes("live") || l.type.toLowerCase().includes("blog"))?.url;
 const projectSlug = project.heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-const displayDomain = liveUrl ? liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "") : `${project.heading.toLowerCase().replace(/\s+/g, "")}.chhatreshkhatri.com`;
+const displayDomain = liveUrl ? liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "") : null;
 ---
 
 <article 
@@ -24,7 +24,7 @@ const displayDomain = liveUrl ? liveUrl.replace(/^https?:\/\//, "").replace(/\/$
       <!-- Showcase Visual Browser Window -->
       <div class="w-full lg:w-[45%] order-last lg:order-0 flex justify-center items-center">
         <figure class="w-full h-full relative">
-          <div aria-label={`Screenshot of ${project.heading} project`} class="w-full relative overflow-hidden rounded-xl border border-black/10 dark:border-white/10 shadow-lg group/img cursor-pointer bg-gray-100 dark:bg-surface-base/80 flex flex-col transition-colors duration-300 ease-out">
+          <div aria-label={`Screenshot of ${project.heading} project`} class="w-full relative overflow-hidden rounded-xl border border-black/10 dark:border-white/10 shadow-lg group/img bg-gray-100 dark:bg-surface-base/80 flex flex-col transition-colors duration-300 ease-out">
             <!-- Browser Mockup Chrome Header -->
             <div class="flex items-center justify-between gap-2 px-3.5 py-2 bg-white/70 dark:bg-surface-card/40 border-b border-black/10 dark:border-white/10 select-none min-w-0 transition-colors duration-300 ease-out">
               <div class="flex items-center gap-1.5 shrink-0">
@@ -32,15 +32,21 @@ const displayDomain = liveUrl ? liveUrl.replace(/^https?:\/\//, "").replace(/\/$
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
               </div>
+              {liveUrl ? (
               <a 
                 href={liveUrl || `/projects#${projectSlug}`}
-                target={liveUrl ? "_blank" : undefined}
-                rel={liveUrl ? "noopener noreferrer" : undefined}
+                target="_blank"
+                rel="noopener noreferrer"
                 title={`Visit ${project.heading}`}
                 class="flex items-center text-[11px] font-mono text-gray-500 dark:text-gray-400 hover:text-brand-primary dark:hover:text-brand-secondary hover:border-brand-primary/30 dark:hover:border-brand-primary/30 hover:scale-105 transition-all duration-300 ease-out truncate min-w-0 px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 cursor-pointer"
               >
                 {displayDomain}
               </a>
+              ) : (
+                <span class="text-[11px] font-mono text-gray-500 dark:text-gray-400 px-2 py-0.5">
+                  Project details
+                </span>
+              )}
               <div class="w-7 shrink-0"></div>
             </div>
 
@@ -49,7 +55,7 @@ const displayDomain = liveUrl ? liveUrl.replace(/^https?:\/\//, "").replace(/\/$
               <img 
                 title={project.heading} 
                 src={project.image} 
-                alt={project.heading} 
+                alt={`Screenshot of ${project.heading} web platform`}
                 class="w-full h-full object-cover object-top transition-all duration-1800 ease-in-out group-hover/img:object-bottom"
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchpriority={index === 0 ? "high" : "auto"}
@@ -69,9 +75,9 @@ const displayDomain = liveUrl ? liveUrl.replace(/^https?:\/\//, "").replace(/\/$
             {project.heading}
           </h2>
           
-          <h3 class="text-base md:text-lg font-bold bg-linear-to-r from-subheading-start to-subheading-end bg-clip-text text-transparent w-fit tracking-wide">
+          <p class="text-base md:text-lg font-bold bg-linear-to-r from-subheading-start to-subheading-end bg-clip-text text-transparent w-fit tracking-wide">
             {project.subHeading}
-          </h3>
+          </p>
         </header>
 
         <!-- Combined Overview & Technical Highlights Box -->

@@ -9,7 +9,7 @@ export default defineConfig({
   output: "server",
   site: "https://www.chhatreshkhatri.com",
   trailingSlash: "never",
-  integrations: [sitemap({ lastmod: new Date() })],
+  integrations: [sitemap()],
   adapter: cloudflare({
     imageService: "cloudflare",
   }),

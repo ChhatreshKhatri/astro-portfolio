@@ -12,7 +12,11 @@ export const onRequest = defineMiddleware(async (_, next) => {
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("X-DNS-Prefetch-Control", "on");
   response.headers.set("Permissions-Policy", "geolocation=(), microphone=(), camera=()");
-  response.headers.set("Cache-Control", "public, max-age=3600, must-revalidate");
+  if (response.status >= 400) {
+    response.headers.set("Cache-Control", "no-store");
+  } else {
+    response.headers.set("Cache-Control", "public, max-age=3600, must-revalidate");
+  }
 
   return response;
 });

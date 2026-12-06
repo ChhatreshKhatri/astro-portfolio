@@ -1,5 +1,10 @@
 ---
 import RootLayout from "../layouts/RootLayout.astro";
+
+Astro.response.status = 404;
+Astro.response.statusText = "Not Found";
+Astro.response.headers.set("Cache-Control", "no-store");
+Astro.response.headers.set("Pragma", "no-cache");
 ---
 
 <RootLayout 

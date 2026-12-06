@@ -1,7 +1,7 @@
 ---
 import RootLayout from "../layouts/RootLayout.astro";
 import SectionHeading from "../components/Heading.astro";
-import Loading from "../components/Loading.astro";
+import ApiError from "../components/ApiError.astro";
 import ExternalLinkIcon from "../assets/icons/ExternalLinkIcon.astro";
 import { getAboutData } from "../services/api";
 
@@ -9,8 +9,8 @@ const data = await getAboutData();
 ---
 
 <RootLayout 
-  title="About | Chhatresh Khatri — Experience, Skills & Credentials" 
-  description="Explore Chhatresh Khatri's engineering background, full stack experience at LTM, AWS & Azure AI certifications, educational credentials, and technical skills." 
+  title="About Chhatresh Khatri | Experience & Skills"
+  description="Explore Chhatresh Khatri's experience at LTM, AWS and Azure AI certifications, education, and full-stack engineering skills."
   keywords="Chhatresh Khatri About, Work Experience, AWS Certified AI Practitioner, Microsoft Certified Azure AI Fundamentals, Full Stack Skills, LTM, Education, Tech Stack, Software Engineer Bio" 
   schemaType="ProfilePage"
 >
@@ -74,9 +74,9 @@ const data = await getAboutData();
                           return (
                             <div class={`rounded-2xl border p-4 md:p-5 bg-white/70 dark:bg-surface-card/40 border-black/5 dark:border-white/10 hover:border-black/15 dark:hover:border-white/20 transition-all duration-300 ease-out ${isLastOdd ? "lg:col-span-2" : ""}`}>
                               <div class="flex flex-col gap-3">
-                                <h5 class="flex w-fit text-base md:text-lg font-bold bg-linear-to-r from-subheading-start to-subheading-end bg-clip-text text-transparent">
+                                <h4 class="flex w-fit text-base md:text-lg font-bold bg-linear-to-r from-subheading-start to-subheading-end bg-clip-text text-transparent">
                                   {proj.name}
-                                </h5>
+                                </h4>
                                 <ul class="space-y-2.5 text-sm md:text-base leading-relaxed list-disc list-inside marker:text-brand-secondary text-gray-700 dark:text-gray-300 transition-colors duration-300 ease-out">
                                   {proj.details.map((detail) => (
                                     <li class="pl-1">
@@ -93,9 +93,9 @@ const data = await getAboutData();
 
                     {exp.awards && exp.awards.items && exp.awards.items.length > 0 && (
                       <div class="mt-4 rounded-2xl border p-4 md:p-5 bg-white/70 dark:bg-surface-card/40 border-black/5 dark:border-white/10 hover:border-black/15 dark:hover:border-white/20 transition-all duration-300 ease-out flex flex-col gap-3">
-                        <h5 class="flex w-fit text-base md:text-lg font-bold bg-linear-to-r from-subheading-start to-subheading-end bg-clip-text text-transparent">
+                        <h4 class="flex w-fit text-base md:text-lg font-bold bg-linear-to-r from-subheading-start to-subheading-end bg-clip-text text-transparent">
                           {exp.awards.title}
-                        </h5>
+                        </h4>
                         <ul class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                           {exp.awards.items.map((award) => (
                             <li class="flex items-center justify-center p-2.5 px-3 rounded-lg bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-2xs hover:border-brand-primary/30 dark:hover:border-brand-primary/30 hover:bg-black/8 dark:hover:bg-white/8 transition-all duration-300 ease-out text-center cursor-default">
@@ -233,7 +233,7 @@ const data = await getAboutData();
                     </h3>
                     <div class="flex flex-wrap items-center justify-center gap-3 md:gap-4 skill-container" role="list" aria-label={`${section.title} skills`}>
                       {section.skills.map((skill, skillIndex) => (
-                        <div title={skill.name} class="items-center justify-center p-px rounded-xl bg-linear-to-r from-heading-start/40 to-heading-end/40 hover:from-heading-start hover:to-heading-end skill-item transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-0.5 shadow-xs cursor-pointer group/skill" role="listitem" data-index={skillIndex}>
+                        <div title={skill.name} class="items-center justify-center p-px rounded-xl bg-linear-to-r from-heading-start/40 to-heading-end/40 hover:from-heading-start hover:to-heading-end skill-item transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-0.5 shadow-xs cursor-default group/skill" role="listitem" data-index={skillIndex}>
                           <div class="flex justify-center items-center py-2 px-3.5 gap-x-2.5 rounded-xl whitespace-nowrap bg-white dark:bg-surface-card hover:bg-opacity-95 transition-all duration-300 ease-out">
                             <img src={skill.icon} alt="" aria-hidden="true" class="w-6 h-6 xs:w-7 xs:h-7 transition-transform duration-300 group-hover/skill:scale-110" loading="lazy" decoding="async" width="28" height="28" />
                             <p class="relative text-base xs:text-lg font-semibold whitespace-nowrap text-gray-800 dark:text-gray-100 transition-colors duration-300 ease-out">{skill.name}</p>
@@ -249,7 +249,7 @@ const data = await getAboutData();
         </section>
       </div>
     ) : (
-      <Loading />
+      <ApiError title="Unable to Load About Details" message="Could not load experience and skills right now. Please try again." />
     )
   }
 </RootLayout>

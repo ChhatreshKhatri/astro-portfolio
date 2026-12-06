@@ -1,4 +1,4 @@
-import type { GraphSchemaOptions } from "../types";
+import type { GraphSchemaOptions, ProjectItem } from "../types";
 
 export const getPersonSchema = (siteUrl: string) => ({
   "@type": "Person",
@@ -12,7 +12,7 @@ export const getPersonSchema = (siteUrl: string) => ({
     "name": "LTM Limited",
     "url": "https://www.ltm.com"
   },
-  "description": "Full-Stack Software Engineer specializing in high-performance web applications (Next.js, React, TypeScript), resilient backend systems (.NET Core, Node.js, SQL, Cloudflare), and intelligent AI product engineering.",
+  "description": "Full-Stack Software Engineer specializing in high-performance web applications (Next.js, React, TypeScript), resilient backend systems (Java, Node.js, SQL, Cloudflare), and intelligent AI product engineering.",
   "knowsAbout": [
     "JavaScript",
     "TypeScript",
@@ -20,7 +20,6 @@ export const getPersonSchema = (siteUrl: string) => ({
     "Next.js",
     "Node.js",
     "Express.js",
-    ".NET Core",
     "SQL Server",
     "Astro",
     "Tailwind CSS",
@@ -85,23 +84,71 @@ export const getWebsiteSchema = (siteUrl: string) => ({
   "inLanguage": "en"
 });
 
+export const getProjectsItemListSchema = (
+  projects: ProjectItem[],
+  canonicalURL: string,
+  personId: string
+) => ({
+  "@type": "ItemList",
+  "@id": `${canonicalURL}#projects`,
+  "name": "Projects Showcase",
+  "numberOfItems": projects.length,
+  "itemListElement": projects.map((project, index) => {
+    const slug = project.heading
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+    const liveUrl = project.links?.find(
+      (l) =>
+        l.type.toLowerCase().includes("live") ||
+        l.type.toLowerCase().includes("blog")
+    )?.url;
+    const codeRepo = project.links?.find((l) =>
+      l.type.toLowerCase().includes("github")
+    )?.url;
+
+    return {
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "SoftwareApplication",
+        "@id": `${canonicalURL}#${slug}`,
+        "name": project.heading,
+        "headline": project.subHeading,
+        "description": project.description,
+        "image": project.image,
+        "url": `${canonicalURL}#${slug}`,
+        "applicationCategory": "WebApplication",
+        "operatingSystem": "Web",
+        "author": { "@id": personId },
+        ...(liveUrl ? { "sameAs": liveUrl } : {}),
+        ...(codeRepo ? { "codeRepository": codeRepo } : {}),
+        ...(project.tags && project.tags.length > 0
+          ? { "keywords": project.tags.map((t) => t.name).join(", ") }
+          : {}),
+      },
+    };
+  }),
+});
+
 export const generateGraphSchema = (options: GraphSchemaOptions) => {
-  const { siteUrl, canonicalURL, schemaType, title, description } = options;
+  const { siteUrl, canonicalURL, schemaType, title, description, projects } = options;
   const websiteId = new URL("/#website", siteUrl).href;
   const personId = new URL("/#person", siteUrl).href;
   const isProfilePage = schemaType === "ProfilePage";
   const isHomepage = canonicalURL === new URL("/", siteUrl).href;
+  const hasProjects = Array.isArray(projects) && projects.length > 0;
   const person = getPersonSchema(siteUrl);
   const website = getWebsiteSchema(siteUrl);
 
   const graph: Record<string, unknown>[] = [website];
 
-  if (isProfilePage || isHomepage) {
+  if (isProfilePage || isHomepage || hasProjects) {
     graph.push(person);
   }
 
   const page: Record<string, unknown> = {
-    "@type": isProfilePage ? "ProfilePage" : "WebPage",
+    "@type": isProfilePage ? "ProfilePage" : hasProjects ? "CollectionPage" : "WebPage",
     "@id": `${canonicalURL}#webpage`,
     "url": canonicalURL,
     "name": title,
@@ -111,6 +158,10 @@ export const generateGraphSchema = (options: GraphSchemaOptions) => {
 
   if (isProfilePage) {
     page.mainEntity = { "@id": personId };
+  } else if (hasProjects && projects) {
+    const itemList = getProjectsItemListSchema(projects, canonicalURL, personId);
+    graph.push(itemList);
+    page.mainEntity = { "@id": `${canonicalURL}#projects` };
   } else if (isHomepage) {
     page.about = { "@id": personId };
   }
