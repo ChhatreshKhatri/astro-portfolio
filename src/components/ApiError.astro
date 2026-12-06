@@ -23,20 +23,24 @@ const {
         {message}
       </p>
       <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-        <button
-          type="button"
-          onclick="window.location.reload()"
-          class="inline-flex items-center justify-center py-2 px-5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-linear-to-r from-brand-primary to-brand-secondary hover:brightness-110 transition-all duration-300 ease-out hover:scale-105 cursor-pointer shadow-xs"
-        >
-          Retry
-        </button>
-        {showHomeLink && (
-          <a
-            href="/"
-            class="inline-flex items-center justify-center py-2 px-5 rounded-xl text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-100 bg-white dark:bg-surface-card border border-black/10 dark:border-white/10 hover:border-brand-primary/40 transition-all duration-300 ease-out hover:scale-105 cursor-pointer shadow-xs"
+        <div class="inline-flex items-center justify-center p-px rounded-xl bg-linear-to-r from-brand-primary/40 to-brand-secondary/40 hover:from-brand-primary hover:to-brand-secondary transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-0.5 shadow-xs cursor-pointer">
+          <button
+            type="button"
+            onclick="window.location.reload()"
+            class="flex justify-center items-center py-2 px-5 rounded-xl text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-100 bg-white dark:bg-surface-card hover:bg-opacity-95 transition-all duration-300 ease-out cursor-pointer"
           >
-            Return Home
-          </a>
+            Retry
+          </button>
+        </div>
+        {showHomeLink && (
+          <div class="inline-flex items-center justify-center p-px rounded-xl bg-linear-to-r from-brand-primary/40 to-brand-secondary/40 hover:from-brand-primary hover:to-brand-secondary transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-0.5 shadow-xs cursor-pointer">
+            <a
+              href="/"
+              class="flex justify-center items-center py-2 px-5 rounded-xl text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-100 bg-white dark:bg-surface-card hover:bg-opacity-95 transition-all duration-300 ease-out cursor-pointer"
+            >
+              Return Home
+            </a>
+          </div>
         )}
       </div>
     </div>
