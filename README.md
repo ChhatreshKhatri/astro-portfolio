@@ -15,7 +15,7 @@ Consistency is ensured across the site with a well-structured navigation menu, s
 - **[Tailwind CSS](https://tailwindcss.com/)** — Modern utility-first CSS framework (v4) with OKLCH gradient palettes
 - **[TypeScript](https://www.typescriptlang.org/)** — Strict, type-safe development across components and API data contracts
 - **[Cloudflare Workers](https://workers.cloudflare.com/)** — Edge deployment & SSR adapter with global cache headers
-- **[Wrangler](https://developers.cloudflare.com/workers/wrangler/)** — Cloudflare developer CLI for local emulation and deployment
+- **[Cloudflare CLI](https://developers.cloudflare.com/cf/)** — Local development, Worker type generation, and deployment
 
 ## ✨ Features
 
@@ -111,7 +111,7 @@ Ensure you have **Node.js** (`>=22.22.0`) and **git** installed on your machine.
 
 - [Astro Documentation](https://docs.astro.build/en/getting-started/) — Learn about Astro features and routing.
 - [Astro Cloudflare Adapter](https://docs.astro.build/en/guides/integrations-guide/cloudflare/) — Learn about Cloudflare deployment and bindings.
-- [Wrangler Configuration](https://developers.cloudflare.com/workers/wrangler/configuration/) — Official Wrangler configuration documentation.
+- [Cloudflare Configuration](https://developers.cloudflare.com/cf/projects/cloudflare-config/) — Configure Worker settings and bindings.
 
 ## 🖼️ Screenshots
 

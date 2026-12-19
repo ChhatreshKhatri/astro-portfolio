@@ -196,6 +196,7 @@ export interface RootLayoutProps {
   schemaType?: string;
   noindex?: boolean;
   projects?: ProjectItem[];
+  achievements?: AchievementItem[];
 }
 
 // Schema Types
@@ -206,4 +207,5 @@ export interface GraphSchemaOptions {
   title?: string;
   description?: string;
   projects?: ProjectItem[];
+  achievements?: AchievementItem[];
 }

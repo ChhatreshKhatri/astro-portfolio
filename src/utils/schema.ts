@@ -1,6 +1,28 @@
-import type { GraphSchemaOptions, ProjectItem } from "../types";
+import type { AchievementItem, GraphSchemaOptions, ProjectItem } from "../types";
 
-export const getPersonSchema = (siteUrl: string) => ({
+export const getPersonSchema = (siteUrl: string, achievements: AchievementItem[] = []) => {
+  const credentials = achievements.flatMap((achievement) => {
+    if (
+      achievement.award !== "Official Credential" ||
+      !achievement.description ||
+      !achievement.url
+    ) {
+      return [];
+    }
+
+    return [{
+      "@type": "EducationalOccupationalCredential",
+      "name": achievement.title,
+      "credentialCategory": "Certification",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": achievement.description
+      },
+      "url": achievement.url
+    }];
+  });
+
+  return {
   "@type": "Person",
   "@id": new URL("/#person", siteUrl).href,
   "name": "Chhatresh Khatri",
@@ -40,28 +62,7 @@ export const getPersonSchema = (siteUrl: string) => ({
     "Full Stack Development",
     "Software Engineering"
   ],
-  "hasCredential": [
-    {
-      "@type": "EducationalOccupationalCredential",
-      "name": "AWS Certified AI Practitioner",
-      "credentialCategory": "Certification",
-      "recognizedBy": {
-        "@type": "Organization",
-        "name": "Amazon Web Services Training and Certification"
-      },
-      "url": "https://www.credly.com/badges/fbdb1e51-753b-4e35-ac6a-c2898e868ff8"
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      "name": "Microsoft Certified: Azure AI Fundamentals",
-      "credentialCategory": "Certification",
-      "recognizedBy": {
-        "@type": "Organization",
-        "name": "Microsoft Training and Certification"
-      },
-      "url": "https://learn.microsoft.com/en-us/users/chhatreshkhatri-5518/credentials/50779a82dd8cd466"
-    }
-  ],
+  ...(credentials.length > 0 ? { "hasCredential": credentials } : {}),
   "sameAs": [
     "https://github.com/ChhatreshKhatri",
     "https://www.linkedin.com/in/chhatreshkhatri",
@@ -71,10 +72,10 @@ export const getPersonSchema = (siteUrl: string) => ({
     "https://www.youtube.com/@chhatreshkhatri",
     "https://leetcode.com/u/chhatreshkhatri/",
     "https://www.geeksforgeeks.org/profile/chhatreshkhatri",
-    "https://www.credly.com/badges/fbdb1e51-753b-4e35-ac6a-c2898e868ff8",
-    "https://learn.microsoft.com/en-us/users/chhatreshkhatri-5518/credentials/50779a82dd8cd466"
+    "https://www.credly.com/users/chhatreshkhatri"
   ]
-});
+  };
+};
 
 export const getWebsiteSchema = (siteUrl: string) => ({
   "@type": "WebSite",
@@ -132,13 +133,13 @@ export const getProjectsItemListSchema = (
 });
 
 export const generateGraphSchema = (options: GraphSchemaOptions) => {
-  const { siteUrl, canonicalURL, schemaType, title, description, projects } = options;
+  const { siteUrl, canonicalURL, schemaType, title, description, projects, achievements } = options;
   const websiteId = new URL("/#website", siteUrl).href;
   const personId = new URL("/#person", siteUrl).href;
   const isProfilePage = schemaType === "ProfilePage";
   const isHomepage = canonicalURL === new URL("/", siteUrl).href;
   const hasProjects = Array.isArray(projects) && projects.length > 0;
-  const person = getPersonSchema(siteUrl);
+  const person = getPersonSchema(siteUrl, achievements);
   const website = getWebsiteSchema(siteUrl);
 
   const graph: Record<string, unknown>[] = [website];

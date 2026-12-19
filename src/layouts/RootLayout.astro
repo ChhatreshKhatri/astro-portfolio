@@ -16,7 +16,8 @@ const {
   ogImage = "https://cdn.chhatreshkhatri.com/icons/opengraph-image.png",
   schemaType = "WebPage",
   noindex = false,
-  projects = []
+  projects = [],
+  achievements = []
 } = Astro.props;
 
 const siteUrl = Astro.site?.origin ?? Astro.url.origin;
@@ -34,7 +35,8 @@ const graphSchema = generateGraphSchema({
   siteUrl,
   title,
   description,
-  projects
+  projects,
+  achievements
 });
 
 const defaultKeywords = [

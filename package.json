@@ -11,24 +11,25 @@
     "check": "astro check",
     "preview": "astro build && astro preview",
     "astro": "astro",
-    "generate-types": "wrangler types",
-    "deploy": "astro build && wrangler deploy"
+    "generate-types": "cf workers types",
+    "deploy": "astro build && cf deploy --prebuilt"
   },
   "allowScripts": {
     "esbuild": true
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.9",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.13",
+    "astro": "^7.5.2",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@types/node": "^26.6.6",
-    "typescript": "^6.0.3",
-    "wrangler": "^4.168.0"
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "@types/node": "^26.6.12",
+    "cf": "^1.2.0",
+    "typescript": "^6.0.3"
   }
 }

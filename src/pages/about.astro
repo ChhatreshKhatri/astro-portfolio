@@ -10,9 +10,10 @@ const data = await getAboutData();
 
 <RootLayout 
   title="About Chhatresh Khatri | Experience & Skills"
-  description="Explore Chhatresh Khatri's experience at LTM, AWS and Azure AI certifications, education, and full-stack engineering skills."
-  keywords="Chhatresh Khatri About, Work Experience, AWS Certified AI Practitioner, Microsoft Certified Azure AI Fundamentals, Full Stack Skills, LTM, Education, Tech Stack, Software Engineer Bio" 
+  description="Explore Chhatresh Khatri's experience at LTM, Google Cloud, AWS and Azure AI certifications, education, and full-stack engineering skills."
+  keywords="Chhatresh Khatri About, Work Experience, Professional Cloud Developer Certification, AWS Certified AI Practitioner, Microsoft Certified Azure AI Fundamentals, Full Stack Skills, LTM, Education, Tech Stack, Software Engineer Bio"
   schemaType="ProfilePage"
+  achievements={data?.achievements}
 >
   <SectionHeading>About Me</SectionHeading>
   {
