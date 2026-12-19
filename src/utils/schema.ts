@@ -34,6 +34,16 @@ export const getPersonSchema = (siteUrl: string, achievements: AchievementItem[]
       "name": "LTM Limited",
       "url": "https://www.ltm.com"
     },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "JECRC University",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Jaipur",
+        "addressRegion": "Rajasthan",
+        "addressCountry": "IN"
+      }
+    },
     "description": "Full-Stack Software Engineer specializing in high-performance web applications (Next.js, React, TypeScript), resilient backend systems (Java, Node.js, SQL, Cloudflare), and intelligent AI product engineering.",
     "knowsAbout": [
       "JavaScript",
@@ -72,7 +82,8 @@ export const getPersonSchema = (siteUrl: string, achievements: AchievementItem[]
       "https://www.youtube.com/@chhatreshkhatri",
       "https://leetcode.com/u/chhatreshkhatri/",
       "https://www.geeksforgeeks.org/profile/chhatreshkhatri",
-      "https://www.credly.com/users/chhatreshkhatri"
+      "https://www.credly.com/users/chhatreshkhatri",
+      "https://www.google.com/search?kgmid=/g/11tnxglrpn"
     ]
   };
 };

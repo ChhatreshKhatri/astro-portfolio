@@ -6,7 +6,7 @@ export async function GET(context: APIContext) {
   const siteUrl = context.site ?? new URL("https://www.chhatreshkhatri.com/");
 
   return rss({
-    title: "Chhatresh Khatri | Full-Stack Engineer & AI Product Builder",
+    title: "Chhatresh Khatri | Product Builder & AI Engineer",
     description: "Chhatresh Khatri Portfolio. Full-Stack Software Engineer specializing in modern web applications (Next.js, React, TypeScript), resilient backend systems (Java, Node.js), and intelligent AI product engineering.",
     site: context.site!,
     customData: `
