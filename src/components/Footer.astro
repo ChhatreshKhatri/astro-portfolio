@@ -110,11 +110,6 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter;
 </footer>
 
 <script>
-  const statsEl = document.getElementById("visitsStats");
-  const apiUrl = statsEl?.dataset.apiUrl?.replace(/\/$/, "") ?? "";
-  const site = statsEl?.dataset.site ?? "";
-  const apiBase = apiUrl && site ? `${apiUrl}/visits?site=${encodeURIComponent(site)}` : "";
-
   const compactFmt = Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
   const exactFmt = Intl.NumberFormat("en");
   const fields = [
@@ -123,7 +118,15 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter;
     ["total", "visitsTotal", "visitsTotalExact"],
   ] as const;
 
-  function render(data: Partial<Record<(typeof fields)[number][0], number>>) {
+  type Stats = Partial<Record<(typeof fields)[number][0], number>>;
+
+  let lastStats: Stats | null = null;
+  let hasCountedVisit = false;
+  let currentApiBase = "";
+  let intervalId: number | undefined;
+
+  function render(data: Stats) {
+    lastStats = data;
     for (const [key, id, exactId] of fields) {
       const value = data[key];
       if (typeof value !== "number") continue;
@@ -135,8 +138,9 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter;
   }
 
   async function send(isPing: boolean) {
+    if (!currentApiBase) return;
     try {
-      const res = await fetch(isPing ? `${apiBase}&mode=ping` : apiBase, {
+      const res = await fetch(isPing ? `${currentApiBase}&mode=ping` : currentApiBase, {
         method: "POST",
         cache: "no-store",
       });
@@ -146,10 +150,28 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter;
     }
   }
 
-  if (statsEl && apiBase) {
-    send(false);
-    setInterval(() => {
-      if (document.visibilityState === "visible") send(true);
-    }, 60_000);
+  function initVisits() {
+    const statsEl = document.getElementById("visitsStats");
+    const apiUrl = statsEl?.dataset.apiUrl?.replace(/\/$/, "") ?? "";
+    const site = statsEl?.dataset.site ?? "";
+    currentApiBase = apiUrl && site ? `${apiUrl}/visits?site=${encodeURIComponent(site)}` : "";
+    if (!statsEl || !currentApiBase) return;
+
+    if (lastStats) render(lastStats);
+
+    if (!hasCountedVisit) {
+      hasCountedVisit = true;
+      send(false);
+    } else {
+      send(true);
+    }
+
+    if (intervalId === undefined) {
+      intervalId = window.setInterval(() => {
+        if (document.visibilityState === "visible") send(true);
+      }, 60_000);
+    }
   }
+
+  document.addEventListener("astro:page-load", initVisits);
 </script>
