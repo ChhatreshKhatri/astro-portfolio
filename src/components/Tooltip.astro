@@ -10,7 +10,8 @@ const { id, class: classProp } = Astro.props;
 <div
   id={id}
   role="tooltip"
-  class={`pointer-events-none absolute bottom-full right-1/2 translate-x-1/2 md:right-0 md:translate-x-0 mb-2 min-w-40 rounded-lg border border-black/10 dark:border-white/10 bg-white/85 dark:bg-surface-card/85 px-3 py-2 text-[11px] text-gray-700 dark:text-gray-200 shadow-lg backdrop-blur-md opacity-0 translate-y-1 transition-all duration-200 ease-out group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 ${classProp ?? ""}`}
+  data-tooltip
+  class={`pointer-events-none absolute bottom-full right-1/2 translate-x-1/2 md:right-0 md:translate-x-0 mb-2 min-w-40 rounded-lg border border-black/10 dark:border-white/10 bg-white/85 dark:bg-surface-card/85 px-3 py-2 text-[11px] text-gray-700 dark:text-gray-200 shadow-lg backdrop-blur-md opacity-0 translate-y-1 transition-all duration-200 ease-out group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 group-data-[open=true]:opacity-100 group-data-[open=true]:translate-y-0 ${classProp ?? ""}`}
 >
   <slot />
   <span
@@ -18,3 +19,42 @@ const { id, class: classProp } = Astro.props;
     class="pointer-events-none absolute -bottom-[4px] right-1/2 translate-x-1/2 md:right-10 md:translate-x-0 h-2 w-2 rotate-45 border-r border-b border-black/10 dark:border-white/10 bg-white/85 dark:bg-surface-card/85 [clip-path:polygon(100%_0,100%_100%,0_100%)]"
   ></span>
 </div>
+
+<script>
+  const initTooltips = () => {
+    if ((window as Window & { __tooltipsInit?: boolean }).__tooltipsInit) return;
+    (window as Window & { __tooltipsInit?: boolean }).__tooltipsInit = true;
+
+    const closeAll = (except?: Element | null) => {
+      document.querySelectorAll<HTMLElement>("[data-open='true']").forEach((el) => {
+        if (el !== except && el.querySelector("[data-tooltip]")) {
+          el.dataset.open = "false";
+          el.setAttribute("aria-expanded", "false");
+        }
+      });
+    };
+
+    document.addEventListener("click", (e) => {
+      const target = e.target as HTMLElement | null;
+      const tooltip = target?.closest?.("[data-tooltip]");
+      if (tooltip) return;
+
+      const trigger = target?.closest?.("[aria-describedby]") as HTMLElement | null;
+      const hasTooltip = trigger?.querySelector?.("[data-tooltip]");
+      if (trigger && hasTooltip) {
+        const nextOpen = trigger.dataset.open !== "true";
+        closeAll(trigger);
+        trigger.dataset.open = String(nextOpen);
+        trigger.setAttribute("aria-expanded", String(nextOpen));
+      } else {
+        closeAll();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAll();
+    });
+  };
+
+  initTooltips();
+</script>

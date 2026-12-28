@@ -49,8 +49,9 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter;
         id="visitsStats"
         data-api-url={apiUrl}
         data-site={visitsSite}
-        class="group relative inline-flex items-center gap-2.5 rounded-full border border-black/10 dark:border-white/10 bg-white/80 dark:bg-white/5 px-3 py-1 text-[11px] font-medium text-gray-700 dark:text-gray-200 tabular-nums shadow-xs backdrop-blur-md transition-all duration-300 ease-out hover:border-brand-primary/40 dark:hover:border-brand-secondary/40 hover:bg-white dark:hover:bg-white/10 cursor-default outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/50"
+        class="group relative inline-flex items-center gap-2.5 rounded-full border border-black/10 dark:border-white/10 bg-white/80 dark:bg-white/5 px-3 py-1 text-[11px] font-medium text-gray-700 dark:text-gray-200 tabular-nums shadow-xs backdrop-blur-md transition-all duration-300 ease-out hover:border-brand-primary/40 dark:hover:border-brand-secondary/40 hover:bg-white dark:hover:bg-white/10 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/50"
         aria-describedby="visitsTooltip"
+        aria-expanded="false"
         tabindex="0"
       >
         <!-- Online -->
