@@ -116,12 +116,12 @@ Ensure you have **Node.js** (`>=22.22.0`) and **git** installed on your machine.
 ## 🖼️ Screenshots
 
 <div align="center"> 
-  <img src="https://cdn.chhatreshkhatri.com/portfolio/home-dark.jpeg" width="49%" alt="Home Dark Mode">
-  <img src="https://cdn.chhatreshkhatri.com/portfolio/home-light.jpeg" width="49%" alt="Home Light Mode">
-  <img src="https://cdn.chhatreshkhatri.com/portfolio/about-dark.jpeg" width="49%" alt="About Dark Mode">
-  <img src="https://cdn.chhatreshkhatri.com/portfolio/about-light.jpeg" width="49%" alt="About Light Mode">
-  <img src="https://cdn.chhatreshkhatri.com/portfolio/projects-dark.jpeg" width="49%" alt="Projects Dark Mode">
-  <img src="https://cdn.chhatreshkhatri.com/portfolio/projects-light.jpeg" width="49%" alt="Projects Light Mode">
+  <img src="https://cdn.chhatreshkhatri.com/portfolio/home-dark.webp" width="49%" alt="Home Dark Mode">
+  <img src="https://cdn.chhatreshkhatri.com/portfolio/home-light.webp" width="49%" alt="Home Light Mode">
+  <img src="https://cdn.chhatreshkhatri.com/portfolio/about-dark.webp" width="49%" alt="About Dark Mode">
+  <img src="https://cdn.chhatreshkhatri.com/portfolio/about-light.webp" width="49%" alt="About Light Mode">
+  <img src="https://cdn.chhatreshkhatri.com/portfolio/projects-dark.webp" width="49%" alt="Projects Dark Mode">
+  <img src="https://cdn.chhatreshkhatri.com/portfolio/projects-light.webp" width="49%" alt="Projects Light Mode">
 </div>
 
 ## 🧷 Share My Portfolio
