@@ -65,10 +65,14 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter ?? "";
 
 <script>
   const VISITOR_KEY = "ck_visitor_id";
+  const HEARTBEAT_INTERVAL_MS = 2 * 60 * 1000;
 
   declare global {
     interface Window {
       __ckVisitsBadgeSrc?: string;
+      __ckVisitsHeartbeatTimer?: number;
+      __ckVisitsLastPing?: number;
+      __ckVisitsVisibilityBound?: boolean;
     }
   }
 
@@ -85,15 +89,67 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter ?? "";
     }
   }
 
+  function buildBadgeUrl(api: string, site: string, heartbeat = false): string {
+    const params = new URLSearchParams({
+      metric: "total,unique,live",
+      format: "compact",
+      dense: "1",
+      style: "rounded",
+      labelBg: "18181B",
+      countBg: "27272A",
+      labelColor: "E4E4E7",
+      countColor: "30C68A",
+    });
+
+    const vid = getVisitorId();
+    if (vid) params.set("vid", vid);
+    if (heartbeat) {
+      params.set("heartbeat", "1");
+      params.set("t", Date.now().toString());
+    }
+
+    return `${api}/${encodeURIComponent(site)}?${params.toString()}`;
+  }
+
   function revealBadge(img: HTMLImageElement) {
     img.classList.remove("opacity-0");
     img.classList.add("opacity-90");
+  }
+
+  function pingLive() {
+    if (document.hidden) return;
+    const wrap = document.getElementById("visitsBadgeWrap");
+    const img = document.getElementById("visitsBadgeImg") as HTMLImageElement | null;
+    if (!wrap || !img) return;
+
+    const api = wrap.dataset.visitsApi?.replace(/\/$/, "");
+    const site = wrap.dataset.visitsSite;
+    if (!api || !site) return;
+
+    window.__ckVisitsLastPing = Date.now();
+    img.src = buildBadgeUrl(api, site, true);
+  }
+
+  function ensureHeartbeat() {
+    if (window.__ckVisitsHeartbeatTimer) return;
+    window.__ckVisitsHeartbeatTimer = window.setInterval(pingLive, HEARTBEAT_INTERVAL_MS);
+
+    if (!window.__ckVisitsVisibilityBound) {
+      window.__ckVisitsVisibilityBound = true;
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && Date.now() - (window.__ckVisitsLastPing ?? 0) >= HEARTBEAT_INTERVAL_MS) {
+          pingLive();
+        }
+      });
+    }
   }
 
   function loadBadge() {
     const wrap = document.getElementById("visitsBadgeWrap");
     const img = document.getElementById("visitsBadgeImg") as HTMLImageElement | null;
     if (!wrap || !img) return;
+
+    ensureHeartbeat();
 
     if (img.complete && img.naturalWidth > 0 && img.getAttribute("src")) {
       revealBadge(img);
@@ -107,21 +163,8 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter ?? "";
       const site = wrap.dataset.visitsSite;
       if (!api || !site) return;
 
-      const params = new URLSearchParams({
-        metric: "total,unique,live",
-        format: "compact",
-        dense: "1",
-        style: "rounded",
-        labelBg: "18181B",
-        countBg: "27272A",
-        labelColor: "E4E4E7",
-        countColor: "30C68A",
-      });
-
-      const vid = getVisitorId();
-      if (vid) params.set("vid", vid);
-
-      window.__ckVisitsBadgeSrc = `${api}/${encodeURIComponent(site)}?${params.toString()}`;
+      window.__ckVisitsLastPing = Date.now();
+      window.__ckVisitsBadgeSrc = buildBadgeUrl(api, site, false);
     }
 
     img.dataset.loaded = "1";
