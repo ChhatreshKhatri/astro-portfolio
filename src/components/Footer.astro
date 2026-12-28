@@ -1,11 +1,7 @@
 ---
-import Tooltip from "./Tooltip.astro";
-import UsersIcon from "../assets/icons/UsersIcon.astro";
-import EyeIcon from "../assets/icons/EyeIcon.astro";
-
 const currentYear = new Date().getFullYear();
-const apiUrl = import.meta.env.PUBLIC_API_URL;
-const visitsSite = import.meta.env.PUBLIC_visitsCounter;
+const visitsApiUrl = import.meta.env.PUBLIC_VISITS_API_URL?.replace(/\/$/, "") ?? "";
+const visitsSite = import.meta.env.PUBLIC_visitsCounter ?? "";
 ---
 
 <footer class="relative z-30 mt-auto">
@@ -45,87 +41,28 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter;
         Privacy Policy
       </a>
 
-      <div
-        id="visitsStats"
-        data-api-url={apiUrl}
-        data-site={visitsSite}
-        class="group relative inline-flex items-center gap-2.5 rounded-full border border-black/10 dark:border-white/10 bg-white/80 dark:bg-white/5 px-3 py-1 text-[11px] font-medium text-gray-700 dark:text-gray-200 tabular-nums shadow-xs backdrop-blur-md transition-all duration-300 ease-out hover:border-brand-primary/40 dark:hover:border-brand-secondary/40 hover:bg-white dark:hover:bg-white/10 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/50"
-        aria-describedby="visitsTooltip"
-        aria-expanded="false"
-        tabindex="0"
-      >
-        <!-- Online -->
-        <span class="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
-          <span class="relative flex h-2 w-2" aria-hidden="true">
-            <span class="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-          <span id="visitsOnline">-</span>
-          <span class="hidden sm:inline font-medium text-gray-600 dark:text-gray-300 transition-colors duration-300 ease-out">
-            live
-          </span>
-        </span>
-
-        <span
-          class="h-3 w-px bg-black/10 dark:bg-white/15 transition-colors duration-300 ease-out"
-          aria-hidden="true"
-        ></span>
-
-        <!-- Unique Visitors -->
-        <span class="inline-flex items-center gap-1">
-          <UsersIcon class="h-3.5 w-3.5 text-brand-primary dark:text-brand-secondary shrink-0 transition-colors duration-300 ease-out" />
-          <span id="visitsUnique" class="font-semibold">-</span>
-        </span>
-
-        <span
-          class="h-3 w-px bg-black/10 dark:bg-white/15 transition-colors duration-300 ease-out"
-          aria-hidden="true"
-        ></span>
-
-        <!-- Total Visits -->
-        <span class="inline-flex items-center gap-1">
-          <EyeIcon class="h-3.5 w-3.5 text-brand-secondary shrink-0 transition-colors duration-300 ease-out" />
-          <span id="visitsTotal" class="font-semibold">-</span>
-        </span>
-
-        <!-- Hover / focus detail popover -->
-        <Tooltip id="visitsTooltip">
-          <div class="flex flex-col gap-1 tabular-nums whitespace-nowrap">
-            <div class="flex items-center justify-between gap-4">
-              <span class="text-gray-500 dark:text-gray-400">Online now</span>
-              <span id="visitsOnlineExact" class="font-semibold text-emerald-600 dark:text-emerald-400">-</span>
-            </div>
-            <div class="flex items-center justify-between gap-4">
-              <span class="text-gray-500 dark:text-gray-400">Unique visitors</span>
-              <span id="visitsUniqueExact" class="font-semibold">-</span>
-            </div>
-            <div class="flex items-center justify-between gap-4">
-              <span class="text-gray-500 dark:text-gray-400">Total visits</span>
-              <span id="visitsTotalExact" class="font-semibold">-</span>
-            </div>
-          </div>
-        </Tooltip>
-      </div>
+      {visitsApiUrl && visitsSite && (
+        <div
+          id="visitsBadgeWrap"
+          data-visits-api={visitsApiUrl}
+          data-visits-site={visitsSite}
+          transition:persist="visits-badge"
+          class="flex items-center"
+        >
+          <img
+            id="visitsBadgeImg"
+            alt="Website visits counter"
+            decoding="async"
+            class="h-8 w-auto rounded-md opacity-90 hover:opacity-100 transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-0.5"
+            style="display: none;"
+          />
+        </div>
+      )}
     </nav>
   </section>
 </footer>
 
 <script>
-  const compactFmt = Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
-  const exactFmt = Intl.NumberFormat("en");
-  const fields = [
-    ["online", "visitsOnline", "visitsOnlineExact"],
-    ["unique", "visitsUnique", "visitsUniqueExact"],
-    ["total", "visitsTotal", "visitsTotalExact"],
-  ] as const;
-
-  type Stats = Partial<Record<(typeof fields)[number][0], number>>;
-
-  let lastStats: Stats | null = null;
-  let hasCountedVisit = false;
-  let currentApiBase = "";
-  let intervalId: number | undefined;
-
   const VISITOR_KEY = "ck_visitor_id";
 
   function getVisitorId(): string | null {
@@ -141,55 +78,46 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter;
     }
   }
 
-  function render(data: Stats) {
-    lastStats = data;
-    for (const [key, id, exactId] of fields) {
-      const value = data[key];
-      if (typeof value !== "number") continue;
-      const el = document.getElementById(id);
-      const exactEl = document.getElementById(exactId);
-      if (el) el.textContent = compactFmt.format(value);
-      if (exactEl) exactEl.textContent = exactFmt.format(value);
-    }
-  }
+  function loadBadge() {
+    const wrap = document.getElementById("visitsBadgeWrap");
+    const img = document.getElementById("visitsBadgeImg") as HTMLImageElement | null;
+    if (!wrap || !img || img.dataset.loaded === "1") return;
 
-  async function send(isPing: boolean) {
-    if (!currentApiBase) return;
-    try {
-      const res = await fetch(isPing ? `${currentApiBase}&mode=ping` : currentApiBase, {
-        method: "POST",
-        cache: "no-store",
-      });
-      if (res.ok) render(await res.json());
-    } catch {
-      // Leave '-' placeholders if unreachable or blocked
-    }
-  }
+    const api = wrap.dataset.visitsApi?.replace(/\/$/, "");
+    const site = wrap.dataset.visitsSite;
+    if (!api || !site) return;
 
-  function initVisits() {
-    const statsEl = document.getElementById("visitsStats");
-    const apiUrl = statsEl?.dataset.apiUrl?.replace(/\/$/, "") ?? "";
-    const site = statsEl?.dataset.site ?? "";
+    const params = new URLSearchParams({
+      metric: "total,unique,live",
+      format: "compact",
+      dense: "1",
+      style: "rounded",
+      labelBg: "18181B",
+      countBg: "27272A",
+      labelColor: "E4E4E7",
+      countColor: "30C68A",
+    });
+
     const vid = getVisitorId();
-    const vidParam = vid ? `&vid=${encodeURIComponent(vid)}` : "";
-    currentApiBase = apiUrl && site ? `${apiUrl}/visits?site=${encodeURIComponent(site)}${vidParam}` : "";
-    if (!statsEl || !currentApiBase) return;
+    if (vid) params.set("vid", vid);
 
-    if (lastStats) render(lastStats);
-
-    if (!hasCountedVisit) {
-      hasCountedVisit = true;
-      send(false);
-    } else {
-      send(true);
-    }
-
-    if (intervalId === undefined) {
-      intervalId = window.setInterval(() => {
-        if (document.visibilityState === "visible") send(true);
-      }, 60_000);
-    }
+    img.dataset.loaded = "1";
+    img.addEventListener(
+      "load",
+      () => {
+        img.style.display = "block";
+      },
+      { once: true }
+    );
+    img.addEventListener(
+      "error",
+      () => {
+        img.style.display = "none";
+      },
+      { once: true }
+    );
+    img.src = `${api}/${encodeURIComponent(site)}?${params.toString()}`;
   }
 
-  document.addEventListener("astro:page-load", initVisits);
+  document.addEventListener("astro:page-load", loadBadge);
 </script>

@@ -2,19 +2,14 @@ import { defineMiddleware } from "astro:middleware";
 
 export const onRequest = defineMiddleware(async (_, next) => {
   const response = await next();
-  const apiOrigin = import.meta.env.PUBLIC_API_URL?.replace(/\/$/, "");
-  const connectSrc = [
-    "'self'",
-    "https://cdn.chhatreshkhatri.com",
-    apiOrigin,
-    "https://cloudflareinsights.com",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const visitsOrigin = import.meta.env.PUBLIC_VISITS_API_URL?.replace(/\/$/, "");
+  const imgSrc = visitsOrigin
+    ? `'self' https://cdn.chhatreshkhatri.com ${visitsOrigin} data: blob:`
+    : "'self' https://cdn.chhatreshkhatri.com data: blob:";
 
   response.headers.set(
     "Content-Security-Policy",
-    `default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://cdn.chhatreshkhatri.com data: blob:; font-src 'self' data:; connect-src ${connectSrc}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`
+    `default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src ${imgSrc}; font-src 'self' data:; connect-src 'self' https://cdn.chhatreshkhatri.com https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`
   );
   response.headers.set("X-Frame-Options", "DENY");
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
