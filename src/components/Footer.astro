@@ -126,6 +126,21 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter;
   let currentApiBase = "";
   let intervalId: number | undefined;
 
+  const VISITOR_KEY = "ck_visitor_id";
+
+  function getVisitorId(): string | null {
+    try {
+      let id = localStorage.getItem(VISITOR_KEY);
+      if (!id) {
+        id = crypto.randomUUID();
+        localStorage.setItem(VISITOR_KEY, id);
+      }
+      return id;
+    } catch {
+      return null;
+    }
+  }
+
   function render(data: Stats) {
     lastStats = data;
     for (const [key, id, exactId] of fields) {
@@ -155,7 +170,9 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter;
     const statsEl = document.getElementById("visitsStats");
     const apiUrl = statsEl?.dataset.apiUrl?.replace(/\/$/, "") ?? "";
     const site = statsEl?.dataset.site ?? "";
-    currentApiBase = apiUrl && site ? `${apiUrl}/visits?site=${encodeURIComponent(site)}` : "";
+    const vid = getVisitorId();
+    const vidParam = vid ? `&vid=${encodeURIComponent(vid)}` : "";
+    currentApiBase = apiUrl && site ? `${apiUrl}/visits?site=${encodeURIComponent(site)}${vidParam}` : "";
     if (!statsEl || !currentApiBase) return;
 
     if (lastStats) render(lastStats);
