@@ -66,6 +66,12 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter ?? "";
 <script>
   const VISITOR_KEY = "ck_visitor_id";
 
+  declare global {
+    interface Window {
+      __ckVisitsBadgeSrc?: string;
+    }
+  }
+
   function getVisitorId(): string | null {
     try {
       let id = localStorage.getItem(VISITOR_KEY);
@@ -79,47 +85,62 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter ?? "";
     }
   }
 
+  function revealBadge(img: HTMLImageElement) {
+    img.classList.remove("opacity-0");
+    img.classList.add("opacity-90");
+  }
+
   function loadBadge() {
     const wrap = document.getElementById("visitsBadgeWrap");
     const img = document.getElementById("visitsBadgeImg") as HTMLImageElement | null;
-    if (!wrap || !img || img.dataset.loaded === "1") return;
+    if (!wrap || !img) return;
 
-    const api = wrap.dataset.visitsApi?.replace(/\/$/, "");
-    const site = wrap.dataset.visitsSite;
-    if (!api || !site) return;
+    if (img.complete && img.naturalWidth > 0 && img.getAttribute("src")) {
+      revealBadge(img);
+      return;
+    }
 
-    const params = new URLSearchParams({
-      metric: "total,unique,live",
-      format: "compact",
-      dense: "1",
-      style: "rounded",
-      labelBg: "18181B",
-      countBg: "27272A",
-      labelColor: "E4E4E7",
-      countColor: "30C68A",
-    });
+    if (img.dataset.loaded === "1") return;
 
-    const vid = getVisitorId();
-    if (vid) params.set("vid", vid);
+    if (!window.__ckVisitsBadgeSrc) {
+      const api = wrap.dataset.visitsApi?.replace(/\/$/, "");
+      const site = wrap.dataset.visitsSite;
+      if (!api || !site) return;
+
+      const params = new URLSearchParams({
+        metric: "total,unique,live",
+        format: "compact",
+        dense: "1",
+        style: "rounded",
+        labelBg: "18181B",
+        countBg: "27272A",
+        labelColor: "E4E4E7",
+        countColor: "30C68A",
+      });
+
+      const vid = getVisitorId();
+      if (vid) params.set("vid", vid);
+
+      window.__ckVisitsBadgeSrc = `${api}/${encodeURIComponent(site)}?${params.toString()}`;
+    }
 
     img.dataset.loaded = "1";
-    img.addEventListener(
-      "load",
-      () => {
-        img.classList.remove("opacity-0");
-        img.classList.add("opacity-90");
-      },
-      { once: true }
-    );
+    img.addEventListener("load", () => revealBadge(img), { once: true });
     img.addEventListener(
       "error",
       () => {
         img.classList.add("opacity-0");
+        img.classList.remove("opacity-90");
       },
       { once: true }
     );
-    img.src = `${api}/${encodeURIComponent(site)}?${params.toString()}`;
+    img.src = window.__ckVisitsBadgeSrc;
+
+    if (img.complete && img.naturalWidth > 0) {
+      revealBadge(img);
+    }
   }
 
   document.addEventListener("astro:page-load", loadBadge);
+  document.addEventListener("astro:after-swap", loadBadge);
 </script>
