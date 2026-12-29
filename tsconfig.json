@@ -6,10 +6,10 @@
     "./.cloudflare/types/index.d.ts"
   ],
   "exclude": [
-    "dist"
+    "dist",
+    ".cloudflare/output"
   ],
   "compilerOptions": {
-    "strictNullChecks": true,
     "types": [
       "node"
     ]

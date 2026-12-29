@@ -13,18 +13,6 @@ export default defineConfig({
   adapter: cloudflare({
     imageService: "cloudflare",
   }),
-  security: {
-    checkOrigin: true,
-  },
-  image: {
-    domains: ["cdn.chhatreshkhatri.com"],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**.chhatreshkhatri.com",
-      },
-    ],
-  },
   vite: {
     plugins: [tailwindcss()],
   },

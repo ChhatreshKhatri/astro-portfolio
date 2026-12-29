@@ -11,7 +11,6 @@ interface ImportMetaEnv {
   readonly PUBLIC_API_URL: string;
   readonly PUBLIC_VISITS_API_URL: string;
   readonly PUBLIC_visitsCounter: string;
-  // more env variables...
 }
 
 interface ImportMeta {

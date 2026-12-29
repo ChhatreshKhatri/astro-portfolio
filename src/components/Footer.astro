@@ -73,6 +73,8 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter ?? "";
       __ckVisitsHeartbeatTimer?: number;
       __ckVisitsLastPing?: number;
       __ckVisitsVisibilityBound?: boolean;
+      __ckVisitsThemeBound?: boolean;
+      __ckVisitsLastTheme?: boolean;
     }
   }
 
@@ -89,16 +91,32 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter ?? "";
     }
   }
 
+  function getBadgeThemeParams(isDark: boolean) {
+    return isDark
+      ? {
+          labelBg: "08090D",
+          countBg: "1E293B",
+          labelColor: "CBD5E1",
+          countColor: "38BDF8",
+        }
+      : {
+          labelBg: "FFFFFF",
+          countBg: "CBD5E1",
+          labelColor: "475569",
+          countColor: "2563EB",
+        };
+  }
+
   function buildBadgeUrl(api: string, site: string, heartbeat = false): string {
+    const isDark = document.documentElement.classList.contains("dark");
+    const theme = getBadgeThemeParams(isDark);
     const params = new URLSearchParams({
       metric: "total,unique,live",
       format: "compact",
       dense: "1",
       style: "rounded",
-      labelBg: "18181B",
-      countBg: "27272A",
-      labelColor: "E4E4E7",
-      countColor: "30C68A",
+      shadowOpacity: "0",
+      ...theme,
     });
 
     const vid = getVisitorId();
@@ -127,12 +145,16 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter ?? "";
     if (!api || !site) return;
 
     window.__ckVisitsLastPing = Date.now();
-    img.src = buildBadgeUrl(api, site, true);
+    window.__ckVisitsLastTheme = document.documentElement.classList.contains("dark");
+    const nextUrl = buildBadgeUrl(api, site, true);
+    window.__ckVisitsBadgeSrc = nextUrl;
+    img.src = nextUrl;
   }
 
   function ensureHeartbeat() {
-    if (window.__ckVisitsHeartbeatTimer) return;
-    window.__ckVisitsHeartbeatTimer = window.setInterval(pingLive, HEARTBEAT_INTERVAL_MS);
+    if (!window.__ckVisitsHeartbeatTimer) {
+      window.__ckVisitsHeartbeatTimer = window.setInterval(pingLive, HEARTBEAT_INTERVAL_MS);
+    }
 
     if (!window.__ckVisitsVisibilityBound) {
       window.__ckVisitsVisibilityBound = true;
@@ -141,6 +163,21 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter ?? "";
           pingLive();
         }
       });
+    }
+
+    if (!window.__ckVisitsThemeBound) {
+      window.__ckVisitsThemeBound = true;
+      window.__ckVisitsLastTheme = document.documentElement.classList.contains("dark");
+      new MutationObserver(() => {
+        const isDark = document.documentElement.classList.contains("dark");
+        if (isDark === window.__ckVisitsLastTheme) return;
+        window.__ckVisitsLastTheme = isDark;
+        if (!document.hidden) {
+          pingLive();
+        } else {
+          window.__ckVisitsBadgeSrc = undefined;
+        }
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     }
   }
 
