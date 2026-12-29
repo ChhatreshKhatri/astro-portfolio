@@ -94,16 +94,16 @@ const visitsSite = import.meta.env.PUBLIC_visitsCounter ?? "";
   function getBadgeThemeParams(isDark: boolean) {
     return isDark
       ? {
-          labelBg: "08090D",
+          labelBg: "08090D", // --color-surface-card
           countBg: "1E293B",
-          labelColor: "CBD5E1",
-          countColor: "38BDF8",
+          labelColor: "F8FAFC", // --color-surface-light
+          countColor: "38BDF8", // --color-subheading-end
         }
       : {
-          labelBg: "FFFFFF",
+          labelBg: "FFFFFF", // --color-surface-lighter
           countBg: "CBD5E1",
-          labelColor: "475569",
-          countColor: "2563EB",
+          labelColor: "040508", // --color-surface-elevated
+          countColor: "2563EB", // --color-heading-start
         };
   }
 
