@@ -12,6 +12,7 @@ const data = await getAboutData();
   title="About Chhatresh Khatri | Experience & Skills"
   description="Explore Chhatresh Khatri's experience at LTM, Google Cloud, AWS and Azure AI certifications, education, and full-stack engineering skills."
   keywords="Chhatresh Khatri About, Work Experience, Professional Cloud Developer Certification, AWS Certified AI Practitioner, Microsoft Certified Azure AI Fundamentals, Full Stack Skills, LTM, Education, Tech Stack, Software Engineer Bio"
+  ogType="profile"
   schemaType="ProfilePage"
   achievements={data?.achievements}
 >
@@ -35,8 +36,8 @@ const data = await getAboutData();
 
         <!-- Experience Section -->
         {data.experience && data.experience.length > 0 && (
-          <section class="w-full flex flex-col gap-4 md:gap-5 transition duration-300 ease-out starting:opacity-0">
-            <SectionHeading as="h2">Work Experience</SectionHeading>
+          <section class="w-full flex flex-col gap-4 md:gap-5 transition duration-300 ease-out starting:opacity-0" aria-labelledby="experience-heading">
+            <SectionHeading as="h2" id="experience-heading">Work Experience</SectionHeading>
             <div class="flex flex-col gap-4 md:gap-5">
               {data.experience.map((exp) => (
                 <article class={`spotlight-card relative group rounded-2xl p-6 md:p-8 bg-white/40 dark:bg-surface-card/60 backdrop-blur-md border border-black/5 dark:border-white/10 shadow-xl hover:shadow-2xl hover:border-brand-primary/40 transition-all duration-300 ease-out`}>
@@ -49,9 +50,9 @@ const data = await getAboutData();
                           {exp.company}
                         </h3>
                         <div class="flex items-center gap-2.5 flex-wrap mt-1">
-                          <h4 class="text-lg md:text-xl font-extrabold bg-linear-to-r from-heading-start to-heading-end bg-clip-text text-transparent w-fit">
+                          <p class="text-lg md:text-xl font-extrabold bg-linear-to-r from-heading-start to-heading-end bg-clip-text text-transparent w-fit">
                             {exp.role}
-                          </h4>
+                          </p>
                           {exp.badge && (
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-linear-to-r from-brand-primary/15 to-brand-secondary/15 text-brand-primary dark:text-brand-secondary border border-brand-primary/25 dark:border-brand-primary/35 shadow-xs transition-colors duration-300 ease-out">
                               {exp.badge}
@@ -185,8 +186,8 @@ const data = await getAboutData();
 
         <!-- Education Section -->
         {data.education && data.education.length > 0 && (
-          <section class="w-full flex flex-col gap-4 md:gap-5 transition duration-300 ease-out starting:opacity-0">
-            <SectionHeading as="h2">Education</SectionHeading>
+          <section class="w-full flex flex-col gap-4 md:gap-5 transition duration-300 ease-out starting:opacity-0" aria-labelledby="education-heading">
+            <SectionHeading as="h2" id="education-heading">Education</SectionHeading>
             <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
               {data.education.map((edu) => (
                 <article class={`spotlight-card relative group rounded-2xl p-6 bg-white/40 dark:bg-surface-card/60 backdrop-blur-md border border-black/5 dark:border-white/10 shadow-xl hover:shadow-2xl hover:-translate-y-1 hover:border-brand-primary/40 transition-all duration-300 ease-out flex flex-col h-full`}>
@@ -197,9 +198,9 @@ const data = await getAboutData();
                       <h3 class="text-lg md:text-xl font-extrabold leading-tight bg-linear-to-r from-heading-start to-heading-end bg-clip-text text-transparent w-fit">{edu.degree}</h3>
                     </div>
                     
-                    <h4 class="text-base md:text-lg font-bold leading-tight bg-linear-to-r from-subheading-start to-subheading-end bg-clip-text text-transparent w-fit">
+                    <p class="text-base md:text-lg font-bold leading-tight bg-linear-to-r from-subheading-start to-subheading-end bg-clip-text text-transparent w-fit">
                       {edu.institution}
-                    </h4>
+                    </p>
 
                     <div class="mt-auto pt-6 flex items-center justify-between gap-4 text-xs md:text-sm text-gray-700 dark:text-gray-300 font-medium transition-colors duration-300 ease-out">
                       <div class="flex items-center gap-1.5 min-w-0">
@@ -221,8 +222,8 @@ const data = await getAboutData();
         )}
 
         <!-- Technology Stack Section -->
-        <section class="w-full flex flex-col gap-4 md:gap-5 transition duration-300 ease-out starting:opacity-0">
-          <SectionHeading as="h2">Technology Stack</SectionHeading>
+        <section class="w-full flex flex-col gap-4 md:gap-5 transition duration-300 ease-out starting:opacity-0" aria-labelledby="tech-stack-heading">
+          <SectionHeading as="h2" id="tech-stack-heading">Technology Stack</SectionHeading>
           <div class="flex flex-col gap-4 md:gap-5">
             {data.sections.map((section, sectionIndex) => (
               <div class="w-full">

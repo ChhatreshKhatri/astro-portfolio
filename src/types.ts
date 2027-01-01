@@ -206,6 +206,7 @@ export interface GraphSchemaOptions {
   schemaType?: string;
   title?: string;
   description?: string;
+  noindex?: boolean;
   projects?: ProjectItem[];
   achievements?: AchievementItem[];
 }

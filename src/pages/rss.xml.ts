@@ -2,30 +2,32 @@ import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
 
 export async function GET(context: APIContext) {
-  const now = new Date();
   const siteUrl = context.site ?? new URL("https://www.chhatreshkhatri.com/");
+  const selfUrl = new URL("/rss.xml", siteUrl).href;
 
   return rss({
     title: "Chhatresh Khatri | Product Builder & AI Engineer",
-    description: "Chhatresh Khatri Portfolio. Full-Stack Software Engineer specializing in modern web applications (Next.js, React, TypeScript), resilient backend systems (Java, Node.js), and intelligent AI product engineering.",
-    site: context.site!,
+    description: "Full-Stack Software Engineer building modern web applications, scalable backend systems, and AI products with React, Next.js, TypeScript, Java, and Node.js.",
+    site: siteUrl,
     customData: `
 			<language>en</language>
-			<lastBuildDate>${now.toUTCString()}</lastBuildDate>
-			<atom:link href="${context.site}rss.xml" rel="self" type="application/rss+xml" xmlns:atom="http://www.w3.org/2005/Atom" />
+			<atom:link href="${selfUrl}" rel="self" type="application/rss+xml" xmlns:atom="http://www.w3.org/2005/Atom" />
 		`,
     items: [
       {
-        title: "About | Experience, Skills & Credentials",
-        link: new URL("/about", siteUrl).href,
-        description: "Chhatresh Khatri About. Professional software engineering experience, AWS & Microsoft Azure AI credentials, education, and technical stack.",
-        pubDate: new Date("2024-06-17T12:00:00+05:30"),
+        title: "Chhatresh Khatri | Product Builder & AI Engineer",
+        link: new URL("/", siteUrl).href,
+        description: "Full-Stack Software Engineer building modern web applications, scalable backend systems, and AI products with React, Next.js, TypeScript, Java, and Node.js.",
       },
       {
-        title: "Projects Showcase | Full-Stack & AI Applications",
+        title: "About Chhatresh Khatri | Experience & Skills",
+        link: new URL("/about", siteUrl).href,
+        description: "Explore Chhatresh Khatri's experience at LTM, Google Cloud, AWS and Azure AI certifications, education, and full-stack engineering skills.",
+      },
+      {
+        title: "Projects by Chhatresh Khatri | Full-Stack & AI",
         link: new URL("/projects", siteUrl).href,
-        description: "Chhatresh Khatri Projects. Curated engineering showcase of full-stack platforms, Cloudflare R2 storage systems, and award-winning deployments.",
-        pubDate: new Date("2024-06-17T12:05:00+05:30"),
+        description: "Explore full-stack and cloud projects built with Next.js, React, Java, Node.js, TypeScript, and Cloudflare.",
       },
     ],
   });

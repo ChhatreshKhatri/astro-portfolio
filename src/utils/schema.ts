@@ -88,13 +88,48 @@ export const getPersonSchema = (siteUrl: string, achievements: AchievementItem[]
   };
 };
 
-export const getWebsiteSchema = (siteUrl: string) => ({
+export const getWebsiteSchema = (siteUrl: string, personId?: string) => ({
   "@type": "WebSite",
   "@id": new URL("/#website", siteUrl).href,
   "name": "Chhatresh Khatri",
   "url": siteUrl,
-  "inLanguage": "en"
+  "inLanguage": "en",
+  ...(personId ? { "publisher": { "@id": personId } } : {})
 });
+
+export const getBreadcrumbSchema = (
+  siteUrl: string,
+  canonicalURL: string,
+  pageTitle?: string
+) => {
+  const pathname = new URL(canonicalURL).pathname;
+  const segments = pathname.split("/").filter(Boolean);
+  if (segments.length === 0) return null;
+
+  const fallbackName = segments[segments.length - 1]
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+  const leafName = pageTitle?.split(/[|—]/)[0].trim() || fallbackName;
+
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${canonicalURL}#breadcrumb`,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": new URL("/", siteUrl).href
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": leafName,
+        "item": canonicalURL
+      }
+    ]
+  };
+};
 
 export const getProjectsItemListSchema = (
   projects: ProjectItem[],
@@ -151,19 +186,26 @@ export const getProjectsItemListSchema = (
 });
 
 export const generateGraphSchema = (options: GraphSchemaOptions) => {
-  const { siteUrl, canonicalURL, schemaType, title, description, projects, achievements } = options;
+  const { siteUrl, canonicalURL, schemaType, title, description, noindex = false, projects, achievements } = options;
   const websiteId = new URL("/#website", siteUrl).href;
   const personId = new URL("/#person", siteUrl).href;
   const isProfilePage = schemaType === "ProfilePage";
   const isHomepage = canonicalURL === new URL("/", siteUrl).href;
+  const isNotFound = noindex || new URL(canonicalURL).pathname === "/404";
   const hasProjects = Array.isArray(projects) && projects.length > 0;
+  const includePerson = isProfilePage || isHomepage || hasProjects;
   const person = getPersonSchema(siteUrl, achievements);
-  const website = getWebsiteSchema(siteUrl);
+  const website = getWebsiteSchema(siteUrl, includePerson ? personId : undefined);
+  const breadcrumb = isNotFound ? null : getBreadcrumbSchema(siteUrl, canonicalURL, title);
 
   const graph: Record<string, unknown>[] = [website];
 
-  if (isProfilePage || isHomepage || hasProjects) {
+  if (includePerson) {
     graph.push(person);
+  }
+
+  if (breadcrumb) {
+    graph.push(breadcrumb);
   }
 
   const page: Record<string, unknown> = {
@@ -172,7 +214,9 @@ export const generateGraphSchema = (options: GraphSchemaOptions) => {
     "url": canonicalURL,
     "name": title,
     "description": description,
-    "isPartOf": { "@id": websiteId }
+    "inLanguage": "en",
+    "isPartOf": { "@id": websiteId },
+    ...(breadcrumb ? { "breadcrumb": { "@id": `${canonicalURL}#breadcrumb` } } : {})
   };
 
   if (isProfilePage) {

@@ -1,6 +1,8 @@
 {
+  "id": "/",
   "name": "Chhatresh Khatri | Portfolio",
   "short_name": "Chhatresh Khatri",
+  "lang": "en",
   "description": "Chhatresh Khatri Portfolio. Software Engineer passionate about latest trends in the tech industry. Crafting innovation with code.",
   "start_url": "/",
   "display": "standalone",

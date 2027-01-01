@@ -67,17 +67,17 @@ const capabilities = homeData?.capabilities || [];
 
         <!-- Enterprise Credibility Highlight Banner (Clean & Simple) -->
         {enterpriseHighlight && (
-          <section class="w-full spotlight-card relative group rounded-2xl p-6 md:p-8 bg-white/40 dark:bg-surface-card/60 backdrop-blur-md border border-black/5 dark:border-white/10 shadow-xl hover:shadow-2xl hover:border-brand-primary/40 transition-all duration-300 ease-out starting:opacity-0" aria-label="Enterprise engineering highlights">
+          <section class="w-full spotlight-card relative group rounded-2xl p-6 md:p-8 bg-white/40 dark:bg-surface-card/60 backdrop-blur-md border border-black/5 dark:border-white/10 shadow-xl hover:shadow-2xl hover:border-brand-primary/40 transition-all duration-300 ease-out starting:opacity-0" aria-labelledby="enterprise-highlight-heading">
             <div class="absolute inset-0 rounded-2xl bg-linear-to-r from-brand-primary/10 via-purple-500/5 to-brand-secondary/10 opacity-60 transition-opacity duration-300 group-hover:opacity-100 -z-10" aria-hidden="true" />
             
             <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 w-full">
               <div class="flex flex-col items-start gap-4 flex-1">
                 <div class="flex items-center gap-2">
-                  <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse motion-reduce:animate-none" aria-hidden="true"></span>
                   <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-secondary transition-colors duration-300 ease-out">{enterpriseHighlight.badge}</span>
                 </div>
 
-                <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold bg-linear-to-r from-heading-start to-heading-end bg-clip-text text-transparent group-hover:brightness-110 transition-all duration-300 ease-out">
+                <h2 id="enterprise-highlight-heading" class="text-xl sm:text-2xl md:text-3xl font-extrabold bg-linear-to-r from-heading-start to-heading-end bg-clip-text text-transparent group-hover:brightness-110 transition-all duration-300 ease-out">
                   {enterpriseHighlight.title}
                 </h2>
 

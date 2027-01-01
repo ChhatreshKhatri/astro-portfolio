@@ -10,7 +10,7 @@ import type { RootLayoutProps as Props } from "../types";
 
 const { 
   title = "Chhatresh Khatri | Product Builder & AI Engineer",
-  description = "Full-Stack Software Engineer specializing in modern web applications, scalable systems, and Agentic AI solutions.", 
+  description = "Full-Stack Software Engineer building modern web applications, scalable backend systems, and AI products with React, Next.js, TypeScript, Java, and Node.js.",
   keywords = "", 
   ogType = "website",
   ogImage = "https://cdn.chhatreshkhatri.com/icons/opengraph-image.png",
@@ -35,6 +35,7 @@ const graphSchema = generateGraphSchema({
   siteUrl,
   title,
   description,
+  noindex,
   projects,
   achievements
 });
@@ -62,13 +63,13 @@ const mergedKeywords = Array.from(new Set([
 
 <html lang="en" class="scroll-smooth">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- High-Performance Mobile Resource Hints & Preloads -->
     <link rel="preconnect" href="https://cdn.chhatreshkhatri.com" crossorigin />
     <link rel="dns-prefetch" href="https://cdn.chhatreshkhatri.com" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/Poppins.woff2" crossorigin="anonymous" />
     <ClientRouter />
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={mergedKeywords} />
@@ -79,7 +80,7 @@ const mergedKeywords = Array.from(new Set([
     <link rel="mask-icon" type="image/svg+xml" href="https://cdn.chhatreshkhatri.com/icons/icon.svg" color="#0f1117" />
     <link rel="manifest" href="/app.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title={title + " RSS Feed"} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Chhatresh Khatri RSS Feed" href="/rss.xml" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)" />
@@ -89,6 +90,13 @@ const mergedKeywords = Array.from(new Set([
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
+    {ogType === "profile" && (
+      <>
+        <meta property="profile:first_name" content="Chhatresh" />
+        <meta property="profile:last_name" content="Khatri" />
+        <meta property="profile:username" content="chhatreshkhatri" />
+      </>
+    )}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
@@ -100,9 +108,10 @@ const mergedKeywords = Array.from(new Set([
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={title} />
     
     <!-- SEO Robots Directive -->
-    {noindex || Astro.url.hostname === 'preview.chhatreshkhatri.com' ? (
+    {noindex ? (
       <meta name="robots" content="noindex, nofollow" />
     ) : (
       <>
@@ -111,7 +120,7 @@ const mergedKeywords = Array.from(new Set([
       </>
     )}
     
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(graphSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graphSchema).replace(/</g, "\\u003c")} />
   </head>
   <body class="w-full min-h-screen flex flex-col bg-surface-light text-surface-elevated dark:bg-surface-base dark:text-surface-light font-display relative selection:bg-brand-primary/20 selection:text-brand-primary transition-colors duration-300 ease-out">
     <a
